@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FloodFile">
-<g fill="none" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter">
-<path d="M14 6H40L52 18V58H14Z" stroke="#172C3A"/>
-<path d="M40 6V18H52" stroke="#172C3A"/>
-<path d="M6 40H44" stroke="#26766D"/>
-</g></svg>
+  <rect width="64" height="64" rx="14" fill="#0b3b54"/>
+  <path fill="#ffffff" d="M20 14h26v8H29v7h14v8H29v13h-9z"/>
+  <rect x="34" y="44" width="14" height="6" fill="#2ec4e6"/>
+</svg>

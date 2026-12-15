@@ -9,7 +9,7 @@
 <link rel="icon" href="logo.svg?v=7" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=17">
+<link rel="stylesheet" href="styles.css?v=18">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b3b54">
 </head>
@@ -18,7 +18,7 @@
 <div class="aurora" aria-hidden="true"></div>
 <header class="top">
   <a class="brand" href="#top"><img src="logo.svg?v=7" alt="" width="32" height="32"><span>FloodFile</span><em>recovery desk</em></a>
-  <nav><a href="#plan" id="navPlan">My plan</a><a href="#agents">Agents</a><a href="#evidence">Evidence</a><a class="nav-cta" href="#assistant">Ask the desk</a></nav>
+  <nav><a href="#plan" id="navPlan">My plan</a><a href="#agents">Agents</a><a href="#evidence">Evidence</a><button class="bg-toggle" id="bgToggle" type="button" aria-pressed="false">Calm background</button><a class="nav-cta" href="#assistant">Ask the desk</a></nav>
 </header>
 <main id="top">
   <section class="hero">
@@ -121,9 +121,10 @@
   <section id="modules" class="panel">
     <h2>Recovery modules</h2>
     <p class="hint">Everything below is stored only in this browser. Photos are never uploaded — only their file names are kept as evidence labels.</p>
-    <div class="mod-grid"><div class="mod wide"><h3>Your next 3 actions</h3><ol class="checklist" id="next3"></ol><p class="meta" id="savedNote" role="status"></p></div>
+    <div class="mod-grid"><div class="mod wide"><h3>Claim readiness</h3><div id="readiness"></div></div>
+<div class="mod wide"><h3>Continue recovery — your next 3 actions</h3><ol class="checklist" id="next3"></ol><p class="meta" id="savedNote" role="status"></p></div>
 <div class="mod wide"><h3>Dashboard</h3><div class="stats dash" id="dashOut"></div></div>
-<div class="mod"><h3>Damage inventory</h3>
+<div class="mod" id="mod-inventory"><h3>Damage inventory</h3>
     <div class="two"><label>Item <input id="invItem" placeholder="Sofa"></label>
     <label>Room <input id="invRoom" placeholder="Living room"></label></div>
     <div class="two"><label>Condition <select id="invCond"><option>Destroyed</option><option>Damaged</option><option>Wet, maybe salvageable</option></select></label>
@@ -131,14 +132,14 @@
     <label>Photo evidence <input id="invPhoto" type="file" accept="image/*"></label>
     <button class="btn" id="invAdd" type="button">Add item</button>
     <p class="meta" id="invTotal"></p><ol class="checklist" id="invList"></ol></div>
-<div class="mod"><h3>Document vault</h3><p class="hint" id="docSummary"></p><ol class="checklist" id="docList"></ol></div>
-<div class="mod"><h3>Aid eligibility simulator</h3>
+<div class="mod" id="mod-vault"><h3>Document vault</h3><p class="hint" id="docSummary"></p><ol class="checklist" id="docList"></ol></div>
+<div class="mod" id="mod-simulator"><h3>Aid eligibility simulator</h3><p class="hint">A projection from the inputs below, not an eligibility decision. Change an input to compare scenarios.</p>
     <div class="two"><label>Housing <select id="simHousing"><option value="owner">I own</option><option value="renter">I rent</option></select></label>
     <label>Insurance <select id="simInsurance"><option value="nfip">NFIP flood policy</option><option value="other">Other insurance</option><option value="none">No insurance</option></select></label></div>
     <label class="done-lab"><input type="checkbox" id="simDeclared" style="width:auto"> Federal disaster declared for my county</label>
     <label>Household income ($) <input id="simIncome" type="number" min="0" value="45000"></label>
     <ol class="checklist" id="simOut"></ol></div>
-<div class="mod"><h3>Repair estimator</h3>
+<div class="mod" id="mod-estimator"><h3>Repair estimator</h3>
     <div class="two"><label>Damaged area (sq ft) <input id="estArea" type="number" min="0" value="400"></label>
     <label>Damage level <select id="estLevel"><option value="0.6">Light — cleaning, paint</option><option value="1" selected>Moderate — flooring, drywall</option><option value="1.8">Severe — structure, systems</option></select></label></div>
     <label>Local rate ($ / sq ft) <input id="estRate" type="number" min="0" value="85"></label>
@@ -207,7 +208,7 @@
     <a href="packs/recovery-program.schema.json">pack schema</a>.</p>
   </footer>
 </main>
-<script src="bg3d.js?v=13" defer></script>
+<script src="bg3d.js?v=14" defer></script>
 <script type="module" src="app.js"></script>
 <script type="module" src="site.js"></script>
 <script type="module" src="modules.js"></script>

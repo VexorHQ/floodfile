@@ -55,7 +55,11 @@ function simulate() {
     ['SBA disaster loan', income > 0 ? 65 : 30, 'Loan, not a grant — repayment ability is assessed.'],
     ['State / local recovery program', declared ? 55 : 25, 'Varies by jurisdiction pack; check verified sources.'],
   ];
-  $('#simOut').innerHTML = rows.map(([n, p, why]) => `<li><div class="grow"><strong>${n}</strong>
+  const assume = 'Based on: ' + (own==='owner'?'homeowner':'renter') + ', ' +
+    (ins==='nfip'?'NFIP policy':ins==='other'?'other insurance':'no insurance') + ', ' +
+    (declared?'federal declaration for your county':'no federal declaration') +
+    (income>0?', income '+money(income):'') + '.';
+  $('#simOut').innerHTML = '<li class="hint">'+esc(assume)+'</li>' + rows.map(([n, p, why]) => `<li><div class="grow"><strong>${n}</strong>
     <div class="meta">${why}</div><div class="prog"><span style="width:${p}%"></span></div></div><strong>${p}%</strong></li>`).join('')
     + '<li class="hint">Simulation only — programs decide eligibility. Percentages are planning signals, not promises.</li>';
 }
@@ -190,6 +194,34 @@ $('#caseCheckBtn')?.addEventListener('click', () => {
     : '<li class="hint">No gaps found in documents, photos, or dated steps.</li>')
     + `<li class="hint">Checked locally in ${Math.max(1,Math.round(performance.now()-t0))} ms. Proposed changes need your approval — nothing was changed.</li>`;
 });
+function renderReadiness(){
+  const steps=store.get('steps',[]), done=steps.filter(s=>s.done).length;
+  const withPhoto=inventory.filter(i=>i.photo).length, withValue=inventory.filter(i=>+i.value>0).length;
+  const have=DOCS.filter(d=>docs[d]).length;
+  const parts=[
+    ['Documents ready', have, DOCS.length, '#mod-vault'],
+    ['Damage items photographed', withPhoto, inventory.length, '#mod-inventory'],
+    ['Damage items valued', withValue, inventory.length, '#mod-inventory'],
+    ['Checklist steps done', done, steps.length, '#plan'],
+  ];
+  const scored=parts.filter(p=>p[2]>0);
+  const pct=scored.length?Math.round(scored.reduce((a,p)=>a+p[1]/p[2],0)/scored.length*100):0;
+  $('#readiness').innerHTML='<p class="ready-head"><strong>'+pct+'%</strong> ready to file, across '+(scored.length||'no')+' tracked areas.</p>'
+    +parts.map(([label,n,d,href])=>'<div class="ready-row"><a href="'+href+'">'+label+'</a><span>'+(d?n+' / '+d:'nothing tracked yet')+'</span><div class="prog" role="progressbar" aria-label="'+label+'" aria-valuenow="'+(d?Math.round(n/d*100):0)+'" aria-valuemin="0" aria-valuemax="100"><span style="width:'+(d?Math.round(n/d*100):0)+'%"></span></div></div>').join('')
+    +'<p class="meta">Readiness counts only what you marked here. It does not predict whether a program approves a claim.</p>';
+}
 const _rd = renderDashboard;
-renderDashboard = function(){ _rd(); renderNext3(); };
+renderDashboard = function(){ _rd(); renderNext3(); renderReadiness(); };
 renderNext3();
+
+// Calm background toggle: static 3D frame, remembered on this device.
+(function(){
+  const btn = document.getElementById('bgToggle'); if (!btn) return;
+  const on = () => { try { return localStorage.getItem('floodfile:calm-bg') === '1'; } catch { return false; } };
+  btn.setAttribute('aria-pressed', String(on()));
+  btn.onclick = () => {
+    try { localStorage.setItem('floodfile:calm-bg', on() ? '0' : '1'); } catch {}
+    location.reload();
+  };
+})();
+renderReadiness();

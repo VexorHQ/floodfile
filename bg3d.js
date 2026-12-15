@@ -7,7 +7,8 @@
 // Reduced-motion / no-WebGL = static frame / solid fallback.
 (function () {
   var c = document.getElementById('bg3d'); if (!c) return;
-  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]static\b/.test(location.search);
+  var calm = false; try { calm = localStorage.getItem('floodfile:calm-bg') === '1'; } catch(e) {}
+  var reduced = calm || matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]static\b/.test(location.search);
   var mobile = Math.min(innerWidth, innerHeight) < 640;
   Promise.all([import('./three.module.min.js'),import('./assets/loaders/GLTFLoader.js'),import('./assets/loaders/RGBELoader.js')]).then(function (mods) { var THREE=mods[0], GLTFLoader=mods[1].GLTFLoader, RGBELoader=mods[2].RGBELoader;
     var renderer;

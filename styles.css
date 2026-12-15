@@ -307,3 +307,19 @@ section[id]{scroll-margin-top:96px}
 .checklist input[type=checkbox]{accent-color:var(--teal);width:20px;height:20px;flex:0 0 auto;margin-top:3px}
 .done-lab{display:inline-flex;gap:6px;align-items:center;margin:8px 14px 0 0}
 .share-lab{display:inline-flex;gap:6px;align-items:center;margin-top:8px;color:var(--muted);font-size:.9rem}
+
+/* Professional round: claim readiness, calm background */
+.bg-toggle{font:600 .86rem var(--sans);padding:9px 13px;min-height:44px;border-radius:10px;
+  border:1px solid var(--hairline);background:var(--glass-strong);color:var(--navy);cursor:pointer;
+  transition:transform 140ms var(--ease-out),background-color 140ms ease}
+.bg-toggle:active{transform:scale(.97)}
+.bg-toggle[aria-pressed="true"]{background:var(--navy);color:#fff}
+@media(max-width:680px){.bg-toggle{display:none}}
+.ready-head{margin:4px 0 12px}.ready-head strong{font-family:var(--serif);font-size:1.7rem;color:var(--navy)}
+.ready-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline;
+  padding:9px 0;border-bottom:1px solid var(--hairline)}
+.ready-row:last-of-type{border-bottom:0}
+.ready-row a{color:var(--ink);font-weight:600;text-decoration:none}
+.ready-row a:hover{color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+.ready-row span{color:var(--muted);font-size:.9rem}
+.ready-row .prog{grid-column:1/-1;margin:5px 0 2px}

@@ -20,7 +20,7 @@
 </header>
 
 <main id="top">
-  <section class="hero">
+  <section class="hero"><canvas id="bg3d" aria-hidden="true"></canvas><div class="hero-inner">
     <p class="kicker">Your recovery desk</p>
     <h1>Find your next step after a flood.</h1>
     <p class="lede">Build a recovery plan with sources, aid deadlines, and a checklist.
@@ -43,9 +43,10 @@
       <p class="meta">Source: NFIP claims checklist · verified 15 Dec 2026 ·
       <a href="https://www.floodsmart.gov/claims-checklist" rel="noopener">floodsmart.gov</a></p>
     </article>
+    <ol class="steps"><li><b>1</b> Tell the desk</li><li><b>2</b> Get cited aid + deadlines</li><li><b>3</b> Work the checklist</li></ol>
     <p class="proof">No account. No key for the plan. Your case stays in this browser.
     Other agent sites may read the public aid pack — never your case.</p>
-  </section>
+  </div></section>
 
   <section id="intake" class="panel" hidden>
     <h2>Tell the desk what happened</h2>
@@ -152,6 +153,7 @@
     <a href="packs/recovery-program.schema.json">pack schema</a>.</p>
   </footer>
 </main>
+<script src="bg3d.js" defer></script>
 <script type="module" src="app.js"></script>
 <script type="module" src="site.js"></script>
 </body>

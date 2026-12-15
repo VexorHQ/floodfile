@@ -11,7 +11,7 @@
 <link rel="icon" href="logo.svg?v=7" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=19">
+<link rel="stylesheet" href="styles.css?v=20">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b3b54">
 </head>
@@ -63,6 +63,7 @@
         <li><strong>Photograph everything before you move it</strong> — rooms, waterline, serial numbers.</li>
         <li><strong>Keep every receipt</strong> — lodging, food, cleanup supplies, even small ones.</li>
         <li><strong>Write down who you called</strong> — name, date, and what they promised.</li>
+        <li><strong>Watch for scams</strong> — real aid workers don’t ask for cash or gift cards to file your claim. If someone does, stop and use the official number in your plan.</li>
       </ul>
     </div>
   </section>
@@ -172,7 +173,7 @@
 <div class="mod"><h3>Case check</h3><p class="hint">One complete agent job, run locally: missing evidence + upcoming deadlines, with sources.</p><button class="btn" id="caseCheckBtn" type="button">Check my case</button><ol class="checklist" id="caseCheckOut"></ol></div>
 <div class="mod"><h3>Recovery packet</h3><p class="hint" id="packetMissing"></p>
     <button class="btn primary" id="packetBtn" type="button">Export full packet (.md)</button>
-    <button class="btn" onclick="window.print()" type="button">Print packet</button></div></div>
+    <button class="btn" id="packetPrintBtn" type="button">Print packet</button></div></div>
   </section>
 
   <section id="agents" class="panel">

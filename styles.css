@@ -8,7 +8,7 @@
    (backgrounds.supply subtle bg, 60fps short motion, refero/mobbin hierarchy).
    JarvisAI: warm ivory + charcoal + one muted teal, readable glass, off-center. */
 :root{
-  --ink:#1c2b33; --muted:#5a6d75; --faint:#8496a0;
+  --ink:#1c2b33; --muted:#4c5f68; --faint:#5d707a;
   --teal:#0e6e6e; --teal-dark:#0a5252; --navy:#123240;
   --ivory:255,253,248;
   --glass:rgba(var(--ivory),.64); --glass-soft:rgba(var(--ivory),.50);
@@ -100,7 +100,7 @@ h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.45rem,5.4vw,3.85re
 .btn.ghost:hover{color:var(--teal-dark)}
 .btn.danger{border-color:rgba(180,35,24,.45);color:#a12c14;background:rgba(255,253,248,.6)}
 .btn.wide{width:100%;margin-top:18px}
-.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
+.btn:focus-visible,.chip:focus-visible,.bg-toggle:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 select:focus-visible{outline:3px solid rgba(14,110,110,.5);outline-offset:2px}
 @media(max-width:680px){.cta-row .btn.primary{flex:1 1 100%}.pack-pick select{max-width:none}}
 

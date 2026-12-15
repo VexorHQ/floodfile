@@ -158,6 +158,7 @@ function renderDashboard() {
 }
 
 renderInventory(); renderDocs(); simulate(); estimate(); renderBoard(); renderCases(); renderDashboard();
+const pp=$('#packetPrintBtn'); if(pp) pp.addEventListener('click',()=>window.print());
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 // --- Next 3 actions + case check (JarvisAI round) -----------------------

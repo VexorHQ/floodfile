@@ -281,3 +281,8 @@ footer p{margin:0}
 #agent-app.ns-composed-app [data-ns-slot="chat"]{height:480px}
 @media(max-width:760px){#agent-app.ns-composed-app [data-ns-slot="chat"]{height:440px}}
 .next{box-shadow:none}
+
+/* New chat button overlap fix */
+#agent-app .ns-header{position:relative;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-right:0}
+#agent-app .ns-header button{position:static!important;flex:0 0 auto}
+#agent-app [data-ns-slot="header"]{margin-bottom:12px;overflow:visible}

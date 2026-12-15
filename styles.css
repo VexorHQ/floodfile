@@ -267,3 +267,16 @@ h1{font-size:clamp(2.6rem,5.4vw,3.9rem);letter-spacing:-.015em}
 main{position:static}
 .top{position:sticky;z-index:30}
 .hero-grid,.proof,.panel,#assistant{position:relative;z-index:1}
+
+/* Higher glass transparency (Junes): 3D shows through, text stays readable */
+.top{background:rgba(255,255,255,.38);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5)}
+.hero-copy{background:rgba(255,255,255,.42);backdrop-filter:blur(16px) saturate(1.45);-webkit-backdrop-filter:blur(16px) saturate(1.45)}
+.hero-side{background:rgba(255,253,247,.48);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4)}
+.panel{background:rgba(255,255,255,.44);backdrop-filter:blur(16px) saturate(1.45);-webkit-backdrop-filter:blur(16px) saturate(1.45)}
+.stats,.proof{background:rgba(255,255,255,.36);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+.next{background:rgba(255,255,255,.30)}
+input,textarea,#modules select{background:rgba(255,255,255,.55)}
+.chip{background:rgba(255,255,255,.42)}
+#agent-app{--ns-bg:rgba(255,255,255,.42);--ns-panelbg:rgba(255,255,255,.42)}
+.hero-copy h1,.hero-copy .lede,.panel h2,.panel p{text-shadow:0 1px 0 rgba(255,255,255,.55)}
+@media(max-width:640px){#bg3d{opacity:1}.hero-copy{background:rgba(255,255,255,.50)}.panel{background:rgba(255,255,255,.52)}}

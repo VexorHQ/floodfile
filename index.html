@@ -104,13 +104,13 @@
 
   <section id="plan" class="panel" hidden>
     <h2>Your recovery plan</h2>
-    <p class="hint" id="planSummary"></p>
+    <p class="hint" id="planSummary" role="status" aria-live="polite"></p>
     <div id="nextAction"></div>
     <h3>Aid &amp; deadlines</h3>
     <div id="programs"></div>
     <h3>Checklist</h3>
     <p class="hint">Edit anything. Rejecting a step removes it; changing an answer above rebuilds the plan.</p>
-    <div id="progress"></div>
+    <div id="progress" role="status" aria-live="polite"></div>
     <ol id="checklist" class="checklist"></ol>
     <div class="row">
       <input id="newStep" placeholder="Add your own step" aria-label="Add your own step">

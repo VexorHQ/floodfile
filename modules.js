@@ -24,7 +24,7 @@ function renderInventory() {
 $('#invAdd')?.addEventListener('click', () => {
   const item = $('#invItem').value.trim(); if (!item) return;
   inventory.push({ item, room: $('#invRoom').value.trim() || 'Unspecified room',
-    condition: $('#invCond').value, value: +$('#invValue').value || 0,
+    condition: $('#invCond').value, value: Math.max(0, +$('#invValue').value || 0),
     photo: $('#invPhoto').files?.[0]?.name || '' });
   store.set('inventory', inventory);
   $('#invItem').value = ''; $('#invValue').value = ''; $('#invPhoto').value = '';
@@ -48,7 +48,7 @@ function renderDocs() {
 // --- Eligibility simulator ---------------------------------------------
 function simulate() {
   const own = $('#simHousing').value, ins = $('#simInsurance').value,
-        declared = $('#simDeclared').checked, income = +$('#simIncome').value;
+        declared = $('#simDeclared').checked, income = Math.max(0, +$('#simIncome').value || 0);
   const rows = [
     ['NFIP flood claim', ins === 'nfip' ? 95 : ins === 'other' ? 35 : 5, 'Needs an NFIP policy in force at flood time.'],
     ['FEMA Individual Assistance', declared ? (own === 'owner' ? 80 : 70) : 15, 'Needs a federal disaster declaration for your county.'],
@@ -67,7 +67,7 @@ function simulate() {
 
 // --- Repair estimator ----------------------------------------------------
 function estimate() {
-  const area = +$('#estArea').value || 0, level = +$('#estLevel').value, rate = +$('#estRate').value || 0;
+  const area = Math.max(0, +$('#estArea').value || 0), level = +$('#estLevel').value, rate = Math.max(0, +$('#estRate').value || 0);
   const low = area * rate * level, high = low * 1.45;
   $('#estOut').textContent = area ? `Rough repair range: ${money(low)} – ${money(high)} for ${area} sq ft. Get two written contractor quotes before signing anything; never pay the full amount up front.` : '';
 }

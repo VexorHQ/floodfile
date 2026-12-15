@@ -226,3 +226,4 @@ body{background:#f4f8fa}
 .trust li::before{color:#0e7490!important}
 .proof{color:#42606f!important}
 .tag{font-variant-numeric:tabular-nums}
+@media(max-width:640px){#bg3d{opacity:.38}}

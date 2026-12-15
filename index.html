@@ -9,7 +9,7 @@
 <link rel="icon" href="logo.svg?v=7" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=13">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b3b54">
 </head>
@@ -37,6 +37,7 @@
           <button class="btn ghost" id="exampleBtn">See an example first</button>
         </div>
         <p class="trust-note">Your answers stay on this device. Every program below links to the office that runs it.</p>
+        <p class="updated">Program packs last verified 15 Dec 2026 · federal (4 programs) · Florida (7 programs)</p>
       </div>
       <div class="hero-side">
         <article class="sample glass" aria-label="Sample action card">
@@ -120,44 +121,46 @@
   <section id="modules" class="panel">
     <h2>Recovery modules</h2>
     <p class="hint">Everything below is stored only in this browser. Photos are never uploaded — only their file names are kept as evidence labels.</p>
-    <h3>Your next 3 actions</h3><ol class="checklist" id="next3"></ol><p class="meta" id="savedNote" role="status"></p><h3>Dashboard</h3><div class="stats dash" id="dashOut"></div>
-    <h3>Damage inventory</h3>
+    <div class="mod-grid"><div class="mod wide"><h3>Your next 3 actions</h3><ol class="checklist" id="next3"></ol><p class="meta" id="savedNote" role="status"></p></div>
+<div class="mod wide"><h3>Dashboard</h3><div class="stats dash" id="dashOut"></div></div>
+<div class="mod"><h3>Damage inventory</h3>
     <div class="two"><label>Item <input id="invItem" placeholder="Sofa"></label>
     <label>Room <input id="invRoom" placeholder="Living room"></label></div>
     <div class="two"><label>Condition <select id="invCond"><option>Destroyed</option><option>Damaged</option><option>Wet, maybe salvageable</option></select></label>
     <label>Replacement value ($) <input id="invValue" type="number" min="0" placeholder="600"></label></div>
     <label>Photo evidence <input id="invPhoto" type="file" accept="image/*"></label>
     <button class="btn" id="invAdd" type="button">Add item</button>
-    <p class="meta" id="invTotal"></p><ol class="checklist" id="invList"></ol>
-    <h3>Document vault</h3><p class="hint" id="docSummary"></p><ol class="checklist" id="docList"></ol>
-    <h3>Aid eligibility simulator</h3>
+    <p class="meta" id="invTotal"></p><ol class="checklist" id="invList"></ol></div>
+<div class="mod"><h3>Document vault</h3><p class="hint" id="docSummary"></p><ol class="checklist" id="docList"></ol></div>
+<div class="mod"><h3>Aid eligibility simulator</h3>
     <div class="two"><label>Housing <select id="simHousing"><option value="owner">I own</option><option value="renter">I rent</option></select></label>
     <label>Insurance <select id="simInsurance"><option value="nfip">NFIP flood policy</option><option value="other">Other insurance</option><option value="none">No insurance</option></select></label></div>
     <label class="done-lab"><input type="checkbox" id="simDeclared" style="width:auto"> Federal disaster declared for my county</label>
     <label>Household income ($) <input id="simIncome" type="number" min="0" value="45000"></label>
-    <ol class="checklist" id="simOut"></ol>
-    <h3>Repair estimator</h3>
+    <ol class="checklist" id="simOut"></ol></div>
+<div class="mod"><h3>Repair estimator</h3>
     <div class="two"><label>Damaged area (sq ft) <input id="estArea" type="number" min="0" value="400"></label>
     <label>Damage level <select id="estLevel"><option value="0.6">Light — cleaning, paint</option><option value="1" selected>Moderate — flooring, drywall</option><option value="1.8">Severe — structure, systems</option></select></label></div>
     <label>Local rate ($ / sq ft) <input id="estRate" type="number" min="0" value="85"></label>
-    <p class="hint" id="estOut"></p>
-    <h3>Deadline calendar</h3>
+    <p class="hint" id="estOut"></p></div>
+<div class="mod"><h3>Deadline calendar</h3>
     <button class="btn" id="icsBtn" type="button">Download deadlines (.ics, 3-day reminders)</button>
-    <p class="hint" id="icsNote"></p>
-    <h3>Volunteer board</h3>
+    <p class="hint" id="icsNote"></p></div>
+<div class="mod"><h3>Volunteer board</h3>
     <div class="two"><label>Type <select id="boardKind"><option>Need</option><option>Offer</option></select></label>
     <label>What <input id="boardWhat" placeholder="Help moving furniture"></label></div>
     <div class="two"><label>Where <input id="boardWhere" placeholder="Street / neighborhood"></label>
     <label>Contact <input id="boardContact" placeholder="Phone or name"></label></div>
     <button class="btn" id="boardAdd" type="button">Post to board</button>
-    <ol class="checklist" id="boardList"></ol>
-    <h3>Household cases</h3>
+    <ol class="checklist" id="boardList"></ol></div>
+<div class="mod"><h3>Household cases</h3>
     <div class="row"><input id="caseName" placeholder="Case name, e.g. Mom's house" aria-label="Case name">
     <button class="btn" id="caseSave" type="button">Save current case</button></div>
-    <ol class="checklist" id="caseList"></ol>
-    <h3>Case check</h3><p class="hint">One complete agent job, run locally: missing evidence + upcoming deadlines, with sources.</p><button class="btn" id="caseCheckBtn" type="button">Check my case</button><ol class="checklist" id="caseCheckOut"></ol><h3>Recovery packet</h3><p class="hint" id="packetMissing"></p>
+    <ol class="checklist" id="caseList"></ol></div>
+<div class="mod"><h3>Case check</h3><p class="hint">One complete agent job, run locally: missing evidence + upcoming deadlines, with sources.</p><button class="btn" id="caseCheckBtn" type="button">Check my case</button><ol class="checklist" id="caseCheckOut"></ol></div>
+<div class="mod"><h3>Recovery packet</h3><p class="hint" id="packetMissing"></p>
     <button class="btn primary" id="packetBtn" type="button">Export full packet (.md)</button>
-    <button class="btn" onclick="window.print()" type="button">Print packet</button>
+    <button class="btn" onclick="window.print()" type="button">Print packet</button></div></div>
   </section>
 
   <section id="agents" class="panel">
@@ -204,7 +207,7 @@
     <a href="packs/recovery-program.schema.json">pack schema</a>.</p>
   </footer>
 </main>
-<script src="bg3d.js?v=8" defer></script>
+<script src="bg3d.js?v=11" defer></script>
 <script type="module" src="app.js"></script>
 <script type="module" src="site.js"></script>
 <script type="module" src="modules.js"></script>

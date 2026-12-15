@@ -5,7 +5,7 @@
 // Reduced-motion / no-WebGL = static frame / solid fallback.
 (function () {
   var c = document.getElementById('bg3d'); if (!c) return;
-  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]static\b/.test(location.search);
   var mobile = Math.min(innerWidth, innerHeight) < 640;
   import('./three.module.min.js').then(function (THREE) {
     var renderer;
@@ -15,11 +15,11 @@
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
+    renderer.toneMappingExposure = 1.08;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     var scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(0xcfe0ea, 34, 95);
+    scene.fog = new THREE.Fog(0xcfe0ea, 38, 105);
     var camera = new THREE.PerspectiveCamera(40, 1, 0.1, 220);
 
     /* ---------- procedural textures ---------- */
@@ -44,11 +44,11 @@
     // grass: layered green speckle + blade strokes
     function grassCanvas() {
       var v = cnv(512, 512), x = v.getContext('2d');
-      x.fillStyle = '#66854c'; x.fillRect(0, 0, 512, 512);
-      noiseOver(x, 512, 512, 2600, ['#4c6b36', '#6b8c4c', '#7da05a', '#55763d', '#86a862'], .25, .7, 6, 26);
+      x.fillStyle = '#7a8a68'; x.fillRect(0, 0, 512, 512);
+      noiseOver(x, 512, 512, 2600, ['#67785a', '#7d8f6a', '#8a9a76', '#718264', '#95a482'], .25, .7, 6, 26);
       for (var i = 0; i < 9000; i++) {
         x.globalAlpha = .35 + rnd() * .55;
-        x.strokeStyle = ['#6f9450', '#87ad5f', '#49682f', '#9ab873'][(rnd() * 4) | 0];
+        x.strokeStyle = ['#7d9070', '#8fa07c', '#5f7052', '#a3b08e'][(rnd() * 4) | 0];
         var px = rnd() * 512, py = rnd() * 512, l = 3 + rnd() * 6;
         x.beginPath(); x.moveTo(px, py); x.lineTo(px + (rnd() - .5) * 3, py - l); x.stroke();
       }
@@ -137,12 +137,12 @@
     // leaf cluster
     function leafCanvas() {
       var v = cnv(512, 512), x = v.getContext('2d');
-      x.fillStyle = '#3f6034'; x.fillRect(0, 0, 512, 512);
+      x.fillStyle = '#55684e'; x.fillRect(0, 0, 512, 512);
       for (var i = 0; i < 5200; i++) {
         var px = rnd() * 512, py = rnd() * 512, s = 5 + rnd() * 11, a = rnd() * Math.PI;
         x.save(); x.translate(px, py); x.rotate(a);
         x.globalAlpha = .55 + rnd() * .45;
-        x.fillStyle = ['#4e7a3e', '#5d8c49', '#3a5c2e', '#6f9c55', '#83b068', '#2f4f27'][(rnd() * 6) | 0];
+        x.fillStyle = ['#61755a', '#6e8264', '#4d5f47', '#7c9070', '#8a9c7c', '#43543e'][(rnd() * 6) | 0];
         x.beginPath(); x.ellipse(0, 0, s, s * .42, 0, 0, 7); x.fill(); x.restore();
       }
       x.globalAlpha = 1; return v;
@@ -184,9 +184,9 @@
     function skyCanvas() {
       var v = cnv(1024, 512), x = v.getContext('2d');
       var g = x.createLinearGradient(0, 0, 0, 512);
-      g.addColorStop(0, '#3d7ab5'); g.addColorStop(.42, '#8fc3e4');
+      g.addColorStop(0, '#6f9cbd'); g.addColorStop(.42, '#b3d2e6');
       g.addColorStop(.55, '#d9ecf5'); g.addColorStop(.58, '#eef3ec');
-      g.addColorStop(.62, '#9db98a'); g.addColorStop(1, '#5d7d43');
+      g.addColorStop(.62, '#a8b59a'); g.addColorStop(1, '#77876a');
       x.fillStyle = g; x.fillRect(0, 0, 1024, 512);
       // sun glow
       var sx = 740, sy = 128;
@@ -237,7 +237,7 @@
     sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
     sun.target.position.set(2, 0, -2);
     scene.add(sun, sun.target);
-    scene.add(new THREE.HemisphereLight(0xcfe6f7, 0x6d7f57, 0.5));
+    scene.add(new THREE.HemisphereLight(0xcfe6f7, 0x7d8a72, 0.5));
 
     function std(map, rough, extra) {
       var m = new THREE.MeshStandardMaterial(Object.assign(
@@ -274,7 +274,7 @@
     /* ---------- water: reflective, animated normals ---------- */
     var water = new THREE.Mesh(new THREE.PlaneGeometry(90, 26, 1, 1),
       new THREE.MeshPhysicalMaterial({
-        color: 0x1d5f7a, roughness: 0.06, metalness: 0,
+        color: 0x3d6e80, roughness: 0.06, metalness: 0,
         normalMap: waterNorm, normalScale: new THREE.Vector2(.55, .55),
         transparent: true, opacity: .88, envMapIntensity: 1.5,
         clearcoat: .6, clearcoatRoughness: .12
@@ -434,7 +434,7 @@
       current += (target - current) * .065;
       var e = current * current * (3 - 2 * current);           // smoothstep dolly
       var ang = .62 - e * .34;                                  // gentle orbit while zooming
-      var dist = 31 - e * 15;
+      var dist = 34 - e * 16;
       camera.position.set(
         5.4 + Math.sin(ang) * dist,
         8.6 - e * 4.9,

@@ -9,7 +9,7 @@
 <link rel="icon" href="logo.svg?v=7" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=8">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b3b54">
 </head>
@@ -25,9 +25,8 @@
     <canvas id="bg3d" aria-hidden="true"></canvas>
     <div class="hero-grid">
       <div class="hero-copy">
-        <p class="kicker"><span class="dot"></span> Your recovery desk</p>
-        <h1>Find your next step <span class="grad">after a flood.</span></h1>
-        <p class="lede">A recovery plan where every action has a <strong>source</strong>, a <strong>deadline</strong>, and a <strong>next step</strong> — built in your browser, no account, no key.</p>
+        <h1>The water’s gone.<br>The paperwork isn’t.</h1>
+        <p class="lede">FloodFile turns the pile after a flood into a short list: what to file, where the rule came from, and the date it’s due. It runs in this browser. Nothing to sign up for.</p>
         <label class="pack-pick">Recovery programs for
           <select id="packSelect" aria-label="Jurisdiction pack">
             <option value="us-federal">United States — federal</option>
@@ -35,13 +34,13 @@
           </select></label>
         <div class="cta-row">
           <button class="btn primary" id="startBtn">Start my plan</button>
-          <button class="btn ghost" id="exampleBtn">Try an example — no key needed</button>
+          <button class="btn ghost" id="exampleBtn">See an example first</button>
         </div>
-        <ul class="trust"><li>No account</li><li>Case stays in this browser</li><li>Official sources only</li></ul>
+        <p class="trust-note">Your answers stay on this device. Every program below links to the office that runs it.</p>
       </div>
       <div class="hero-side">
         <article class="sample glass" aria-label="Sample action card">
-          <p class="sample-tag">Sample action</p>
+          <p class="sample-tag">One action, the way it appears in a plan</p>
           <h2>Submit claim documentation</h2>
           <p>Within 60 days of the flood, or the timeframe your adjuster gives you.</p>
           <p class="meta">Source: NFIP claims checklist · verified 15 Dec 2026 · <a href="https://www.floodsmart.gov/claims-checklist" rel="noopener">floodsmart.gov</a></p>
@@ -53,15 +52,9 @@
         </ol>
       </div>
     </div>
-    <p class="proof">Other agent sites may read the public aid pack — never your case. The chat assistant sends your messages and the case it reads to the LLM provider you choose.</p>
+    <p class="proof">A note on privacy, since it matters here: other agent sites can read the public aid pack, never your case. If you use the chat assistant, it sends your messages to the LLM provider you picked. The plan itself needs no key at all.</p>
   </section>
-  <section class="stats glass" aria-label="At a glance">
-    <div><strong>2</strong><span>jurisdiction packs, verified sources</span></div>
-    <div><strong>3</strong><span>narrow agents, visible trail</span></div>
-    <div><strong>0</strong><span>accounts or keys for the plan</span></div>
-    <div><strong>60d</strong><span>typical claim window, tracked</span></div>
-  </section>
-<section id="intake" class="panel" hidden>
+  <section id="intake" class="panel" hidden>
     <h2>Tell the desk what happened</h2>
     <p class="hint">Two things first. The rest appears as you go — skip anything you don't know yet.</p>
     <form id="intakeForm">
@@ -211,7 +204,7 @@
     <a href="packs/recovery-program.schema.json">pack schema</a>.</p>
   </footer>
 </main>
-<script src="bg3d.js" defer></script>
+<script src="bg3d.js?v=8" defer></script>
 <script type="module" src="app.js"></script>
 <script type="module" src="site.js"></script>
 <script type="module" src="modules.js"></script>

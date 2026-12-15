@@ -53,7 +53,7 @@ export function buildSteps(caseData, programs) {
         id: `${p.id}-doc-${steps.length}`,
         title: `Gather: ${doc}`,
         why: `${p.name} needs this before its deadline.`,
-        due: addDays(p.due, -7) || p.due,
+        due: [addDays(p.due, -7), caseData.flood_date].filter(Boolean).sort().pop() || p.due,
         source_url: p.source_url, verified_on: p.verified_on,
         program: p.name, done: false, selected: true,
       });

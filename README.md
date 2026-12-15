@@ -28,3 +28,5 @@ federal + Rebuild Florida + Florida 211) with a jurisdiction selector;
 bridge shares only `get_public_pack` (public aid data, never household
 case) with other agent sites; stronger primary CTA hierarchy; fresh
 mobile/desktop screenshots.
+
+Background 3D assets: Poly Haven (CC0) — HDRI kloppenheim_06_puresky, textures leafy_grass / weathered_plank_siding / grey_roof_tiles / brick_wall_02 / wood_planks, models fern_02 / shrub_02 / rock_07. Textures resized to 512px for mobile performance.

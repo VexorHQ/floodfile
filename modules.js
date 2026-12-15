@@ -226,3 +226,36 @@ renderNext3();
   };
 })();
 renderReadiness();
+
+// --- Data portability + erasure ------------------------------------------
+(function(){
+  const note = $('#dataNote'); if (!note) return;
+  const keys = () => Object.keys(localStorage).filter(k => k.startsWith('floodfile:'));
+  $('#backupBtn')?.addEventListener('click', () => {
+    const data = Object.fromEntries(keys().map(k => [k, localStorage.getItem(k)]));
+    download(JSON.stringify({ app:'FloodFile', version:1, exported:new Date().toISOString(), data }, null, 2),
+      'floodfile-backup.json', 'application/json');
+    note.textContent = 'Backup downloaded. It has your case data, not your LLM API key.';
+  });
+  $('#restoreFile')?.addEventListener('change', async e => {
+    const file = e.target.files?.[0]; if (!file) return;
+    try {
+      if (file.size > 2_000_000) throw new Error('too large');
+      const parsed = JSON.parse(await file.text());
+      if (parsed?.app !== 'FloodFile' || parsed.version !== 1 || !parsed.data || typeof parsed.data !== 'object') throw new Error('not a FloodFile backup');
+      const entries = Object.entries(parsed.data);
+      if (!entries.length || entries.some(([k,v]) => !k.startsWith('floodfile:') || typeof v !== 'string')) throw new Error('invalid entries');
+      if (!confirm('Restore this backup? It replaces the FloodFile data currently on this device.')) { e.target.value=''; return; }
+      keys().forEach(k => localStorage.removeItem(k));
+      entries.forEach(([k,v]) => localStorage.setItem(k, v));
+      note.textContent = 'Backup restored. Reloading…';
+      setTimeout(() => location.reload(), 500);
+    } catch { note.textContent = 'That file is not a valid FloodFile backup. Nothing was changed.'; e.target.value=''; }
+  });
+  $('#eraseBtn')?.addEventListener('click', () => {
+    if (!confirm('Erase all FloodFile case data on this device? Download a backup first if you may need it.')) return;
+    keys().forEach(k => localStorage.removeItem(k));
+    note.textContent = 'FloodFile data erased on this device. Reloading…';
+    setTimeout(() => location.reload(), 500);
+  });
+})();

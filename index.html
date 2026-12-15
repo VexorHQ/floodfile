@@ -173,7 +173,13 @@
 <div class="mod"><h3>Case check</h3><p class="hint">One complete agent job, run locally: missing evidence + upcoming deadlines, with sources.</p><button class="btn" id="caseCheckBtn" type="button">Check my case</button><ol class="checklist" id="caseCheckOut"></ol></div>
 <div class="mod"><h3>Recovery packet</h3><p class="hint" id="packetMissing"></p>
     <button class="btn primary" id="packetBtn" type="button">Export full packet (.md)</button>
-    <button class="btn" id="packetPrintBtn" type="button">Print packet</button></div></div>
+    <button class="btn" id="packetPrintBtn" type="button">Print packet</button></div>
+<div class="mod"><h3>Your data, your device</h3>
+    <p class="hint">Move this case to another phone or browser, or erase it here. A backup contains your FloodFile case data — never your LLM API key. Treat the file like a document folder.</p>
+    <button class="btn" id="backupBtn" type="button">Download backup (.json)</button>
+    <label>Restore a backup <input id="restoreFile" type="file" accept="application/json,.json"></label>
+    <button class="btn danger" id="eraseBtn" type="button">Erase FloodFile data on this device</button>
+    <p class="meta" id="dataNote" role="status" aria-live="polite"></p></div></div>
   </section>
 
   <section id="agents" class="panel">

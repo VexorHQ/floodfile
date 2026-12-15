@@ -1,0 +1,30 @@
+# FloodFile — your recovery desk
+
+Find your next step after a flood. Every recovery action has a source, a
+deadline, and a next step.
+
+Open agentic website for the Cognizant Open Agentic Web Challenge, built
+with the official agentify-website skill: its browser runtime copied
+unchanged into `runtime/`, the network written in
+`floodfile_recovery.hocon` and built by the skill's `build_network.mjs`
+into `floodfile_recovery.network.json`, `agent-mcp.json`,
+`.well-known/nsdeploy*.json` and `bridge/`. Three narrow agents — Intake,
+Aid & Deadlines, Checklist — coordinate over a curated jurisdiction pack,
+with a visible handoff trace. The no-key plan on the page is complete;
+the chat assistant uses the visitor's own LLM key (BYOK, client-side
+only) and can call four read-only `website_*` tools. Case data stays in
+the visitor's browser; the bridge shares no actions with other sites.
+
+Run locally with the skill's server (it sends the CORS header other agent
+sites need): `node <skill>/scripts/serve_site.mjs . --port 8080`, open
+http://127.0.0.1:8080 — try "Try an example — no key needed", then
+"Ask the recovery desk" with your own key.
+Tests: `node --test "tests/*.test.mjs"`.
+
+Add your region's programs: see CONTRIBUTING.md.
+
+Round 2 (15 Dec 2026): Florida pack (`packs/us-florida.json`, 6 programs:
+federal + Rebuild Florida + Florida 211) with a jurisdiction selector;
+bridge shares only `get_public_pack` (public aid data, never household
+case) with other agent sites; stronger primary CTA hierarchy; fresh
+mobile/desktop screenshots.

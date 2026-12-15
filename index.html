@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FloodFile — Find your next step after a flood</title>
+<meta name="description" content="Your recovery desk: every recovery action has a source, a deadline, and a next step.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#top"><img src="logo.svg" alt="" width="30" height="30"><span>FloodFile</span></a>
+  <nav>
+    <a href="#plan">My plan</a>
+    <a href="#agents">Agents</a>
+    <a href="#evidence">Evidence</a>
+    <a href="#assistant">Ask the desk</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="kicker">Your recovery desk</p>
+    <h1>Find your next step after a flood.</h1>
+    <p class="lede">Build a recovery plan with sources, aid deadlines, and a checklist.
+    Every action here has a source, a deadline, and a next step. The plan below
+    runs in this browser with no key; the chat assistant further down sends your
+    messages and the case it reads to the LLM provider you choose.</p>
+    <label class="pack-pick">Recovery programs for
+      <select id="packSelect" aria-label="Jurisdiction pack">
+        <option value="us-federal">United States — federal</option>
+        <option value="us-florida">Florida — federal + state</option>
+      </select></label>
+    <div class="cta-row">
+      <button class="btn primary" id="startBtn">Start my plan</button>
+      <button class="btn" id="exampleBtn">Try an example — no key needed</button>
+    </div>
+    <article class="sample" aria-label="Sample action card">
+      <p class="sample-tag">Sample action</p>
+      <h2>Submit claim documentation</h2>
+      <p>Within 60 days of the flood, or the timeframe your adjuster gives you.</p>
+      <p class="meta">Source: NFIP claims checklist · verified 15 Dec 2026 ·
+      <a href="https://www.floodsmart.gov/claims-checklist" rel="noopener">floodsmart.gov</a></p>
+    </article>
+    <p class="proof">No account. No key for the plan. Your case stays in this browser.
+    Other agent sites may read the public aid pack — never your case.</p>
+  </section>
+
+  <section id="intake" class="panel" hidden>
+    <h2>Tell the desk what happened</h2>
+    <p class="hint">Two things first. The rest appears as you go — skip anything you don't know yet.</p>
+    <form id="intakeForm">
+      <label>Where did it flood? <span>(city / county, state)</span>
+        <input name="location" autocomplete="off" placeholder="e.g. Brevard County, Florida">
+      </label>
+      <fieldset>
+        <legend>What is most urgent right now?</legend>
+        <div class="chips" id="urgentChips"></div>
+      </fieldset>
+      <div id="moreFields" hidden>
+        <fieldset>
+          <legend>Do you own or rent your home?</legend>
+          <div class="chips" id="housingChips"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Flood insurance?</legend>
+          <div class="chips" id="insuranceChips"></div>
+        </fieldset>
+        <div class="two">
+          <label>Date of the flood <input type="date" name="flood_date"></label>
+          <label>Disaster declaration date, if any <input type="date" name="declaration_date"></label>
+        </div>
+        <label>What was damaged? <span>(rooms, belongings, car…)</span>
+          <textarea name="damage" rows="3" placeholder="Kitchen and living room under water, fridge and sofa lost"></textarea>
+        </label>
+        <label>Documents you already have <span>(one per line)</span>
+          <textarea name="documents" rows="2" placeholder="Photos of damage"></textarea>
+        </label>
+      </div>
+      <button class="btn primary wide" type="submit">Build my plan</button>
+      <p class="hint" id="intakeNote"></p>
+    </form>
+  </section>
+
+  <section id="plan" class="panel" hidden>
+    <h2>Your recovery plan</h2>
+    <p class="hint" id="planSummary"></p>
+    <div id="nextAction"></div>
+    <h3>Aid &amp; deadlines</h3>
+    <div id="programs"></div>
+    <h3>Checklist</h3>
+    <p class="hint">Edit anything. Rejecting a step removes it; changing an answer above rebuilds the plan.</p>
+    <ol id="checklist" class="checklist"></ol>
+    <div class="row">
+      <input id="newStep" placeholder="Add your own step" aria-label="Add your own step">
+      <button class="btn" id="addStepBtn">Add</button>
+    </div>
+    <h3>Share selected items</h3>
+    <p class="hint">Tick steps above, then create a share text. Nothing is uploaded —
+    the share lives in the link itself, and revoking deletes it from this browser.</p>
+    <div class="row wrap">
+      <button class="btn" id="shareBtn">Create share link</button>
+      <button class="btn" id="exportBtn">Export plan (.md)</button>
+      <button class="btn" id="printBtn">Print plan</button>
+      <button class="btn danger" id="revokeBtn" hidden>Revoke share</button>
+    </div>
+    <p class="share-out" id="shareOut" hidden></p>
+  </section>
+
+  <section id="agents" class="panel">
+    <h2>How the agents worked</h2>
+    <p class="hint">Three narrow agents, one visible trail: what each did, what it used,
+    what it recommends, and what needs your approval. The network is public —
+    <a href="agent-manifest.json">agent-manifest.json</a> ·
+    <a href="floodfile_recovery.network.json">network definition</a> ·
+    <a href="packs/us-federal.json">jurisdiction pack</a> ·
+    <a href=".well-known/nsdeploy.json">discovery</a>.</p>
+    <ol id="trace" class="trace"><li class="hint">Run a plan and the handoffs will appear here.</li></ol>
+  </section>
+
+  <section id="evidence" class="panel">
+    <h2>Evidence, honestly</h2>
+    <p class="hint">No real households have tested FloodFile yet, so we claim no user
+    outcomes. What we can show is measured: an automated self-test runs three synthetic
+    households through the exact logic on this page. Reproduce it with
+    <code>node tools/selftest.mjs</code> — full method in <a href="EVIDENCE.md">EVIDENCE.md</a>,
+    and the script for testing with real people in <a href="USABILITY-TEST.md">USABILITY-TEST.md</a>.</p>
+    <div id="evidenceOut"><p class="hint">Loading measured results…</p></div>
+  </section>
+
+  <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask the recovery desk</h2>
+    <p>The same three agents, as a chat: intake, aid &amp; deadlines, and checklist.
+    Bring your own LLM key — the plan above needs none.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Every tool the assistant can call only reads; it changes nothing on this page.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>FloodFile is a planning aid, not legal, insurance, or benefits advice. Programs
+    decide eligibility; confirm every deadline on its official source.
+    Add your region: <a href="CONTRIBUTING.md">contribution guide</a> ·
+    <a href="packs/recovery-program.schema.json">pack schema</a>.</p>
+  </footer>
+</main>
+<script type="module" src="app.js"></script>
+<script type="module" src="site.js"></script>
+</body>
+</html>

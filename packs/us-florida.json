@@ -1,0 +1,187 @@
+{
+ "jurisdiction": "Florida (federal + state programs)",
+ "note": "Federal programs plus Florida state programs. Confirm live dates on official sources.",
+ "pack_id": "us-florida",
+ "programs": [
+  {
+   "applies_when": {
+    "insurance": [
+     "nfip"
+    ]
+   },
+   "deadline": {
+    "anchor": "flood_date",
+    "label": "Submit claim documentation",
+    "offset_days": 60,
+    "rule": "Within 60 days of the flood, or the timeframe your adjuster or insurer provides."
+   },
+   "documents": [
+    "Policy number",
+    "Photos/video of damage and water lines",
+    "List of damaged items with make, model, serial numbers",
+    "Receipts for cleanup and repairs"
+   ],
+   "id": "nfip-claim",
+   "name": "Flood insurance claim (NFIP)",
+   "next_step": "Call your insurance agent or provider today and write down the claim number.",
+   "provider": "National Flood Insurance Program",
+   "source_url": "https://www.floodsmart.gov/claims-checklist",
+   "summary": "If you have an NFIP policy, report the loss right away, document damage before cleanup, and submit required documentation within 60 days of the flood unless your insurer gives a different timeframe.",
+   "verified_on": "2026-12-15"
+  },
+  {
+   "applies_when": {
+    "housing": [
+     "owner",
+     "renter"
+    ]
+   },
+   "deadline": {
+    "anchor": "declaration_date",
+    "label": "Register for FEMA assistance",
+    "offset_days": 60,
+    "rule": "Generally 60 days from the disaster declaration; FEMA sets the exact date per disaster."
+   },
+   "documents": [
+    "Address at the time of the disaster",
+    "Description of damage",
+    "Insurance policy information if insured",
+    "Household income",
+    "Contact information"
+   ],
+   "id": "fema-ia",
+   "name": "FEMA Individual Assistance",
+   "next_step": "Check whether your county is declared, then register at DisasterAssistance.gov or call 800-621-3362.",
+   "provider": "FEMA",
+   "source_url": "https://www.fema.gov/fact-sheet/what-fema-needs-when-you-apply-assistance",
+   "summary": "Grants for uninsured or underinsured necessary expenses after a presidential major disaster declaration that includes Individual Assistance for your county. File insurance first; FEMA cannot duplicate insurance payments.",
+   "verified_on": "2026-12-15"
+  },
+  {
+   "applies_when": {
+    "housing": [
+     "owner",
+     "renter"
+    ]
+   },
+   "deadline": {
+    "anchor": "declaration_date",
+    "label": "Apply for physical-damage loan",
+    "offset_days": 60,
+    "rule": "Physical-damage filing deadlines are set per declaration, commonly about 60 days; confirm your declaration's date."
+   },
+   "documents": [
+    "Damage description and photos",
+    "Insurance information",
+    "Household income and expenses",
+    "Identification"
+   ],
+   "id": "sba-disaster-loan",
+   "name": "SBA disaster loan (homeowners & renters)",
+   "next_step": "Check current declarations and apply online; note both the physical-damage and economic-injury dates.",
+   "provider": "U.S. Small Business Administration",
+   "source_url": "https://www.sba.gov/disaster/",
+   "summary": "Low-interest loans, not grants: homeowners may apply for up to $500,000 to repair a primary residence; renters and homeowners up to $100,000 for personal property. You do not need to wait for an insurance settlement to apply.",
+   "verified_on": "2026-12-15"
+  },
+  {
+   "applies_when": {
+    "housing": [
+     "owner",
+     "renter"
+    ]
+   },
+   "deadline": {
+    "anchor": "flood_date",
+    "label": "Photograph everything",
+    "offset_days": 3,
+    "rule": "Do this before cleanup; health hazards can be thrown away after photos."
+   },
+   "documents": [
+    "Wide and close-up photos",
+    "Serial numbers of appliances/electronics",
+    "Samples of carpet, drywall, insulation"
+   ],
+   "id": "document-damage",
+   "name": "Document damage before cleanup",
+   "next_step": "Walk room by room with your phone camera before moving anything.",
+   "provider": "NFIP guidance",
+   "source_url": "https://www.floodsmart.gov/recover/document-damage",
+   "summary": "Photograph water levels, structural damage, and serial numbers before cleaning, fixing, or throwing things out. Keep samples of damaged materials and every receipt.",
+   "verified_on": "2026-12-15"
+  },
+  {
+   "id": "rebuild-florida",
+   "name": "Rebuild Florida housing repair",
+   "provider": "FloridaCommerce",
+   "applies_when": {
+    "housing": [
+     "owner"
+    ]
+   },
+   "summary": "State program to repair, replace or reconstruct homes damaged by qualifying storms, for eligible homeowners in listed counties; priority for vulnerable households. Construction is managed by the program, no direct payment to owner.",
+   "next_step": "Check whether your storm and county are listed, then apply or call 1-888-530-3025.",
+   "deadline": {
+    "anchor": "declaration_date",
+    "offset_days": 180,
+    "label": "Check program window",
+    "rule": "Windows are set per storm program and can close; confirm the current window on the official page."
+   },
+   "documents": [
+    "Proof of ownership and primary residence",
+    "Damage documentation",
+    "Household income information",
+    "Identification"
+   ],
+   "source_url": "https://www.myfloridacfo.com/division/ica/storm",
+   "verified_on": "2026-12-15"
+  },
+  {
+   "id": "fl-211",
+   "name": "Florida 211 local help",
+   "provider": "211 Florida",
+   "applies_when": {
+    "housing": [
+     "owner",
+     "renter"
+    ]
+   },
+   "summary": "Free, confidential 24/7 referral to local food, housing, cleanup, and recovery resources. Dial 2-1-1 or text your ZIP code to 898211. In Brevard County, 211 Brevard also answers at (321) 632-6688.",
+   "next_step": "Dial 2-1-1 (or text ZIP to 898211) and ask for flood recovery resources near you.",
+   "deadline": {
+    "anchor": "flood_date",
+    "offset_days": 7,
+    "label": "Call this week",
+    "rule": "Local resources are first-come; call early."
+   },
+   "documents": [
+    "Your county and ZIP code",
+    "What you need most"
+   ],
+   "source_url": "https://fl211.org/disaster/",
+   "verified_on": "2026-12-15"
+  },
+  {
+   "id": "brevard-storm-center",
+   "name": "Brevard County recovery resources",
+   "provider": "Brevard County Emergency Management",
+   "summary": "County storm center with current recovery resources, FEMA registration help points, and multi-agency resource centers for the November 2026 Brevard flooding. Locations and hours change; check before visiting.",
+   "applies_when": {},
+   "documents": [
+    "Photo ID if you have it",
+    "Address at the time of the flood"
+   ],
+   "deadline": {
+    "anchor": "flood_date",
+    "offset_days": 30,
+    "label": "Check county help points",
+    "rule": "Resource centers are temporary; the county page lists current sites and closing dates."
+   },
+   "next_step": "Open the Brevard County Storm Center page and note the nearest open help point and its hours.",
+   "source_url": "https://www.brevardfl.gov/StormCenter",
+   "verified_on": "2026-12-15"
+  }
+ ],
+ "verified_on": "2026-12-15",
+ "version": "0.1.0"
+}

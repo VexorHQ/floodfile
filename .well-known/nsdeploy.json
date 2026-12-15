@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "floodfile_recovery",
+      "front_man": "recovery_desk",
+      "aliases": [
+        "floodfile_recovery",
+        "recovery_desk"
+      ],
+      "url": "floodfile_recovery"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

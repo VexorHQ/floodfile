@@ -1,0 +1,85 @@
+{
+  "brand": "FloodFile Assistant",
+  "networks": [
+    {
+      "name": "floodfile_recovery",
+      "front_man": "recovery_desk",
+      "hocon": "./floodfile_recovery.network.json",
+      "description": "Find your next step after a flood: a recovery plan where every action has a source, a deadline, and a next step.",
+      "tags": [
+        "agentified-website",
+        "flood-recovery",
+        "disaster-assistance"
+      ],
+      "sample_queries": [
+        "My home flooded in Florida. What should I do first?",
+        "Which aid programs might I qualify for, and what are the deadlines?",
+        "Turn my answers into a checklist I can share with a volunteer.",
+        "Can you submit my insurance claim for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. This network calls no partner sites."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "floodfile_recovery",
+    "front_man": "recovery_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0e4d5c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "floodfile_recovery",
+        "front_man": "recovery_desk",
+        "aliases": [
+          "floodfile_recovery",
+          "recovery_desk"
+        ],
+        "url": "floodfile_recovery"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_case_state",
+      "list_aid_programs",
+      "build_checklist",
+      "export_plan",
+      "get_public_pack"
+    ]
+  },
+  "privacy": {
+    "data_handling": "Case data stays in the visitor's browser by default. Chat messages and the page data the assistant reads go to the LLM provider the visitor chooses; their key is sent only to that router, never to this site or any peer.",
+    "private_context": "deny-by-default; no sly_data fields are forwarded."
+  }
+}

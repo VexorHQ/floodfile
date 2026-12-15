@@ -1,0 +1,64 @@
+{
+ "generated_on": "2026-12-15",
+ "method": "Automated self-test of the shipped matching/checklist logic on synthetic cases. Not a user study; no real households were tested.",
+ "packs": [
+  {
+   "pack_id": "us-federal",
+   "jurisdiction": "United States (federal programs)",
+   "programs": 4,
+   "verified_on": "2026-12-15",
+   "all_sourced": true
+  },
+  {
+   "pack_id": "us-florida",
+   "jurisdiction": "Florida (federal + state programs)",
+   "programs": 7,
+   "verified_on": "2026-12-15",
+   "all_sourced": true
+  }
+ ],
+ "cases": [
+  {
+   "case": "Owner with NFIP, Brevard example",
+   "pack": "us-florida",
+   "answers_needed": 7,
+   "plan_ms": 13.8,
+   "programs_matched": 7,
+   "confirmed": 7,
+   "possible": 0,
+   "steps": 20,
+   "steps_with_source": 20,
+   "steps_with_deadline": 20,
+   "first_step": "Gather: Wide and close-up photos",
+   "first_due": "2026-11-12"
+  },
+  {
+   "case": "Renter, no insurance",
+   "pack": "us-florida",
+   "answers_needed": 6,
+   "plan_ms": 0.5,
+   "programs_matched": 7,
+   "confirmed": 5,
+   "possible": 0,
+   "steps": 15,
+   "steps_with_source": 15,
+   "steps_with_deadline": 15,
+   "first_step": "Gather: Wide and close-up photos",
+   "first_due": "2026-11-12"
+  },
+  {
+   "case": "Unsure, no declaration date yet",
+   "pack": "us-federal",
+   "answers_needed": 4,
+   "plan_ms": 0.1,
+   "programs_matched": 4,
+   "confirmed": 1,
+   "possible": 2,
+   "steps": 9,
+   "steps_with_source": 9,
+   "steps_with_deadline": 3,
+   "first_step": "Gather: Wide and close-up photos",
+   "first_due": "2026-11-12"
+  }
+ ]
+}

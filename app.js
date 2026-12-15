@@ -7,7 +7,8 @@ const store = {
   del(k) { localStorage.removeItem('floodfile:' + k); },
 };
 
-const state = { case: store.get('case', {}), steps: store.get('steps', []), pack: null, packId: store.get('packId','us-federal') };
+const _c=store.get('case',{}),_s=store.get('steps',[]);
+const state = { case: (_c&&typeof _c==='object'&&!Array.isArray(_c))?_c:{}, steps: Array.isArray(_s)?_s.filter(x=>x&&x.id&&x.title):[], pack: null, packId: ['us-federal','us-florida'].includes(store.get('packId'))?store.get('packId'):'us-federal' };
 const trace = [];
 
 const CHIPS = {
@@ -41,9 +42,14 @@ function fmtDate(iso) {
 }
 
 async function ensurePack() {
-  if (!state.pack) state.pack = await fetch(`packs/${state.packId}.json`).then(r => r.json());
+  if (!state.pack) {
+    const r = await fetch(`packs/${state.packId}.json`);
+    if (!r.ok) throw new Error('pack load failed: ' + r.status);
+    state.pack = await r.json();
+  }
   return state.pack;
 }
+function packError(err){ console.error(err); const n=$('#intakeNote'); if(n) n.textContent='Could not load the aid pack. Check your connection and try again.'; $('#intake').hidden=false; }
 
 async function boot() {
   const sel = $('#packSelect');
@@ -61,7 +67,7 @@ async function boot() {
 // this browser over the curated pack. The chat assistant below runs the same
 // network through the official browser runtime with the visitor's own key.
 async function buildPlan(announce = true) {
-  await ensurePack();
+  try { await ensurePack(); } catch(e){ packError(e); return; }
   trace.length = 0;
   const c = state.case;
   const missing = ['location', 'housing', 'insurance', 'flood_date'].filter(k => !c[k]);
@@ -93,12 +99,7 @@ function render(caseData, programs) {
   $('#planSummary').textContent =
     `${caseData.location || 'Your household'} · most urgent: ${caseData.urgent || 'not set yet'} · ` +
     `pack: ${state.pack.jurisdiction}, verified ${fmtDate(state.pack.verified_on)}`;
-  const next3 = state.steps.filter(s => !s.done).slice(0, 3);
-  $('#nextAction').innerHTML = next3.length ? `<div class="next"><p class="sample-tag">Do these next</p>
-    <ol class="next3">${next3.map(n => `<li><strong>${esc(n.title)}</strong>
-    <div class="meta">By ${fmtDate(n.due)} · ${esc(n.program || 'Your step')} ·
-    ${n.source_url ? `<a href="${esc(n.source_url)}" rel="noopener">official source</a> (verified ${fmtDate(n.verified_on)})` : 'your own step'}</div></li>`).join('')}</ol></div>`
-    : `<div class="next"><p><strong>No matching steps yet.</strong> That means no program in this pack fits your answers so far — not that no help exists. Try the other jurisdiction pack above, or call FEMA's helpline 1-800-621-3362 for an official fallback.</p></div>`;
+  renderNext();
   $('#programs').innerHTML = programs.map(p => `
     <article class="program">
       <h4>${esc(p.name)}<span class="tag ${p.label}">${p.label === 'missing' ? 'doesn\'t fit your answers' : p.label === 'confirmed' ? 'confirmed match' : 'possible eligibility'}</span></h4>
@@ -111,6 +112,15 @@ function render(caseData, programs) {
   renderSteps(); renderTrace();
 }
 
+function renderNext(){
+  const next3 = state.steps.filter(s => !s.done).slice(0, 3);
+  const el = $('#nextAction'); if(!el) return;
+  el.innerHTML = next3.length ? `<div class="next"><p class="sample-tag">Do these next</p>
+    <ol class="next3">${next3.map(n => `<li><strong>${esc(n.title)}</strong>
+    <div class="meta">By ${fmtDate(n.due)} · ${esc(n.program || 'Your step')} ·
+    ${n.source_url ? `<a href="${esc(n.source_url)}" rel="noopener">official source</a> (verified ${fmtDate(n.verified_on)})` : 'your own step'}</div></li>`).join('')}</ol></div>`
+    : `<div class="next"><p><strong>All steps done, or none match yet.</strong> If nothing matched, that means no program in this pack fits your answers so far — not that no help exists. Try the other jurisdiction pack above, or call FEMA's helpline 1-800-621-3362.</p></div>`;
+}
 function renderSteps() {
   $('#checklist').innerHTML = state.steps.map((s, i) => `
     <li class="${s.done ? 'done' : ''}">
@@ -124,10 +134,10 @@ function renderSteps() {
       <button data-del="${i}" aria-label="Reject this step">reject</button>
     </li>`).join('') || '<li class="hint">No steps yet.</li>';
   $('#checklist').querySelectorAll('input[type=checkbox]').forEach(cb => cb.onchange = () => {
-    state.steps[+cb.dataset.i][cb.dataset.k] = cb.checked; save(); renderSteps();
+    state.steps[+cb.dataset.i][cb.dataset.k] = cb.checked; save(); renderSteps(); renderNext();
   });
   $('#checklist').querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
-    state.steps.splice(+b.dataset.del, 1); save(); renderSteps();
+    state.steps.splice(+b.dataset.del, 1); save(); renderSteps(); renderNext();
   });
 }
 
@@ -138,6 +148,9 @@ function renderTrace() {
     || '<li class="hint">Run a plan and the handoffs will appear here.</li>';
 }
 
+$('#newStep').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#addStepBtn').click();}});
+document.getElementById('navPlan')?.addEventListener('click',e=>{ if($('#plan').hidden){ e.preventDefault(); $('#intake').hidden=false; $('#intake').scrollIntoView({behavior:'smooth'}); }});
+if(store.get('share')) $('#revokeBtn').hidden=false;
 $('#startBtn').onclick = () => { $('#intake').hidden = false; $('#intake').scrollIntoView({ behavior: 'smooth' }); };
 $('#exampleBtn').onclick = () => {
   const today = new Date(); const iso = d => d.toISOString().slice(0, 10);
@@ -148,7 +161,7 @@ $('#exampleBtn').onclick = () => {
     damage: 'Kitchen and living room flooded; fridge, sofa, and flooring lost.',
     documents: ['Photos of damage'],
   };
-  state.steps = []; save();
+  state.steps = []; state.packId='us-florida'; state.pack=null; const _sel=$('#packSelect'); if(_sel)_sel.value='us-florida'; save();
   $('#intake').hidden = false; $('#moreFields').hidden = false;
   const form = $('#intakeForm');
   for (const k of ['location', 'flood_date', 'declaration_date', 'damage']) form.elements[k].value = state.case[k];
@@ -168,6 +181,11 @@ $('#intakeForm').onsubmit = e => {
     declaration_date: f.declaration_date.value, damage: f.damage.value.trim(),
     documents: f.documents.value.split('\n').map(s => s.trim()).filter(Boolean),
   });
+  const today=new Date().toISOString().slice(0,10);
+  const note=$('#intakeNote');
+  if(state.case.flood_date && state.case.flood_date>today){ note.textContent='Flood date is in the future — check it before building.'; return; }
+  if(state.case.declaration_date && state.case.flood_date && state.case.declaration_date<state.case.flood_date){ note.textContent='Declaration date is before the flood date — deadlines use the declaration date, so double-check it.'; }
+  else note.textContent='';
   save(); buildPlan();
 };
 
@@ -175,7 +193,7 @@ $('#addStepBtn').onclick = () => {
   const title = $('#newStep').value.trim();
   if (!title) return;
   state.steps.push({ id: 'own-' + Date.now(), title, due: null, program: 'Your step', done: false, selected: true });
-  $('#newStep').value = ''; save(); renderSteps();
+  $('#newStep').value = ''; save(); renderSteps(); renderNext();
 };
 
 $('#shareBtn').onclick = () => {
@@ -185,7 +203,8 @@ $('#shareBtn').onclick = () => {
   const link = `${location.origin}${location.pathname}#share=${payload}`;
   store.set('share', link);
   $('#shareOut').hidden = false;
-  $('#shareOut').innerHTML = `Share link (selected steps only, stored in the link itself):<br><a href="${esc(link)}">${esc(link)}</a>`;
+  $('#shareOut').innerHTML = `Share link (selected steps only, stored in the link itself):<br><a href="${esc(link)}">${esc(link)}</a><br><button class="btn" id="copyShare" type="button">Copy link</button>`;
+  document.querySelector('#copyShare').onclick=async e=>{try{await navigator.clipboard.writeText(link);e.target.textContent='Copied';}catch{e.target.textContent='Copy failed — long-press the link';}};
   $('#revokeBtn').hidden = false;
 };
 $('#revokeBtn').onclick = () => {
@@ -201,7 +220,7 @@ $('#exportBtn').onclick = async () => {
     `\n\nEvery action has a source, a deadline, and a next step. Confirm deadlines on official sources.`;
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown' }));
-  a.download = 'floodfile-plan.md'; a.click(); URL.revokeObjectURL(a.href);
+  a.download = 'floodfile-plan.md'; document.body.append(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);
 };
 
 // A shared link renders its selected steps read-only.
@@ -209,9 +228,9 @@ if (typeof location !== 'undefined' && location.hash.startsWith('#share=')) {
   try {
     const data = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(7)))));
     state.steps = data.steps; state.case = { location: data.location };
-    boot().catch(err => console.error('FloodFile boot failed', err)).then(() => { $('#intake').hidden = true; render(state.case, []); $('#planSummary').textContent = 'Shared plan (selected steps only) · ' + (data.location || ''); });
-  } catch { boot().catch(err => console.error('FloodFile boot failed', err)); }
-} else boot().catch(err => console.error('FloodFile boot failed', err));
+    boot().catch(packError).then(() => { $('#intake').hidden = true; render(state.case, []); ['shareBtn','addStepBtn','newStep'].forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=true;}); document.querySelectorAll('#checklist [data-del],#checklist input').forEach(el=>el.disabled=true); $('#planSummary').textContent = 'Shared plan (selected steps only) · ' + (data.location || ''); });
+  } catch { boot().catch(packError); }
+} else boot().catch(packError);
 
 /**
  * The page object the agent actions wrap (site-actions.js) and site.js reads.

@@ -49,15 +49,19 @@ export function buildSteps(caseData, programs) {
     // Dependency resolution: a required document becomes an earlier task,
     // due before the program deadline it feeds.
     for (const doc of p.needed_documents.slice(0, 2)) {
+      if (steps.some(x => x.title === `Gather: ${doc}`)) continue;
+      const today = new Date().toISOString().slice(0, 10);
+      const rawDue = [addDays(p.due, -7), caseData.flood_date].filter(Boolean).sort().pop() || p.due;
       steps.push({
         id: `${p.id}-doc-${steps.length}`,
         title: `Gather: ${doc}`,
         why: `${p.name} needs this before its deadline.`,
-        due: [addDays(p.due, -7), caseData.flood_date].filter(Boolean).sort().pop() || p.due,
+        due: rawDue && rawDue < today ? today : rawDue,
         source_url: p.source_url, verified_on: p.verified_on,
         program: p.name, done: false, selected: true,
       });
     }
+    if (steps.some(x => x.title === p.next_step)) continue;
     steps.push({
       id: `${p.id}-act`,
       title: p.next_step,

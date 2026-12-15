@@ -22,29 +22,29 @@
    "case": "Owner with NFIP, Brevard example",
    "pack": "us-florida",
    "answers_needed": 7,
-   "plan_ms": 13.8,
+   "plan_ms": 14.2,
    "programs_matched": 7,
    "confirmed": 7,
    "possible": 0,
    "steps": 20,
    "steps_with_source": 20,
    "steps_with_deadline": 20,
-   "first_step": "Gather: Wide and close-up photos",
-   "first_due": "2026-11-12"
+   "first_step": "Walk room by room with your phone camera before moving anything.",
+   "first_due": "2026-11-19"
   },
   {
    "case": "Renter, no insurance",
    "pack": "us-florida",
    "answers_needed": 6,
-   "plan_ms": 0.5,
+   "plan_ms": 0.4,
    "programs_matched": 7,
    "confirmed": 5,
    "possible": 0,
    "steps": 15,
    "steps_with_source": 15,
    "steps_with_deadline": 15,
-   "first_step": "Gather: Wide and close-up photos",
-   "first_due": "2026-11-12"
+   "first_step": "Walk room by room with your phone camera before moving anything.",
+   "first_due": "2026-11-19"
   },
   {
    "case": "Unsure, no declaration date yet",
@@ -56,9 +56,9 @@
    "possible": 2,
    "steps": 9,
    "steps_with_source": 9,
-   "steps_with_deadline": 3,
-   "first_step": "Gather: Wide and close-up photos",
-   "first_due": "2026-11-12"
+   "steps_with_deadline": 7,
+   "first_step": "Walk room by room with your phone camera before moving anything.",
+   "first_due": "2026-11-19"
   }
  ]
 }

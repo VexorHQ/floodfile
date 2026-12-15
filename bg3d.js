@@ -5,7 +5,7 @@
   var ctx=c.getContext('2d');
   var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var W,H,DPR,t=0,raf;
-  function size(){DPR=Math.min(devicePixelRatio||1,1.5);W=c.clientWidth;H=c.clientHeight;c.width=W*DPR;c.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);}
+  function size(){DPR=Math.min(devicePixelRatio||1,1.25);W=c.clientWidth;H=c.clientHeight;c.width=W*DPR;c.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);}
   size(); addEventListener('resize',size);
   var houses=[]; for(var i=0;i<14;i++) houses.push({x:-1+i*0.16+((i*37)%10)/90,z:0.25+((i*53)%60)/100,h:0.05+((i*29)%40)/600,c:['#ff7a59','#ffb703','#7b61ff','#00b4d8','#06d6a0'][i%5]});
   function proj(x,y,z){var s=1/(0.35+z);return [W/2+x*W*0.55*s, H*0.92-(y+z*0.55)*H*s*0.9, s];}
@@ -14,7 +14,7 @@
     var g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#aee7ff'); g.addColorStop(.55,'#d8f7ff'); g.addColorStop(1,'#fff3d6');
     ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
     // sun
-    ctx.fillStyle='rgba(255,183,3,.85)'; ctx.beginPath(); ctx.arc(W*0.84,H*0.16,26,0,7); ctx.fill();
+    ctx.fillStyle='rgba(255,183,3,.85)'; ctx.beginPath(); ctx.arc(W*0.94,H*0.10,20,0,7); ctx.fill();
     // terrain grid (3D projected, animated waves)
     for(var zi=0;zi<16;zi++){var z=zi/15;ctx.beginPath();
       for(var xi=0;xi<=40;xi++){var x=-1.2+xi*0.06;var y=Math.sin(x*3+t*2+z*5)*0.03*(1-z)+Math.cos(x*5-t+z*3)*0.015;
@@ -32,5 +32,7 @@
     if(!reduced) raf=requestAnimationFrame(draw);
   }
   draw();
-  document.addEventListener('visibilitychange',function(){if(document.hidden)cancelAnimationFrame(raf);else if(!reduced)draw();});
+  var visible=true;
+  if('IntersectionObserver' in window){new IntersectionObserver(function(en){visible=en[0].isIntersecting;if(visible&&!reduced&&!document.hidden)draw();else cancelAnimationFrame(raf);}).observe(c);}
+  document.addEventListener('visibilitychange',function(){if(document.hidden)cancelAnimationFrame(raf);else if(!reduced&&visible)draw();});
 })();

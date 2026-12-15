@@ -1,0 +1,193 @@
+{
+ "jurisdiction": "Texas (federal + state programs)",
+ "note": "Federal programs plus Texas state programs. Confirm live dates and county eligibility on official sources.",
+ "pack_id": "us-texas",
+ "programs": [
+  {
+   "applies_when": {
+    "insurance": [
+     "nfip"
+    ]
+   },
+   "deadline": {
+    "anchor": "flood_date",
+    "label": "Submit claim documentation",
+    "offset_days": 60,
+    "rule": "Within 60 days of the flood, or the timeframe your adjuster or insurer provides."
+   },
+   "documents": [
+    "Policy number",
+    "Photos/video of damage and water lines",
+    "List of damaged items with make, model, serial numbers",
+    "Receipts for cleanup and repairs"
+   ],
+   "id": "nfip-claim",
+   "name": "Flood insurance claim (NFIP)",
+   "next_step": "Call your insurance agent or provider today and write down the claim number.",
+   "provider": "National Flood Insurance Program",
+   "source_url": "https://www.floodsmart.gov/claims-checklist",
+   "summary": "If you have an NFIP policy, report the loss right away, document damage before cleanup, and submit required documentation within 60 days of the flood unless your insurer gives a different timeframe.",
+   "verified_on": "2026-12-15"
+  },
+  {
+   "applies_when": {
+    "housing": [
+     "owner",
+     "renter"
+    ]
+   },
+   "deadline": {
+    "anchor": "declaration_date",
+    "label": "Register for FEMA assistance",
+    "offset_days": 60,
+    "rule": "Generally 60 days from the disaster declaration; FEMA sets the exact date per disaster."
+   },
+   "documents": [
+    "Address at the time of the disaster",
+    "Description of damage",
+    "Insurance policy information if insured",
+    "Household income",
+    "Contact information"
+   ],
+   "id": "fema-ia",
+   "name": "FEMA Individual Assistance",
+   "next_step": "Check whether your county is declared, then register at DisasterAssistance.gov or call 800-621-3362.",
+   "provider": "FEMA",
+   "source_url": "https://www.fema.gov/fact-sheet/what-fema-needs-when-you-apply-assistance",
+   "summary": "Grants for uninsured or underinsured necessary expenses after a presidential major disaster declaration that includes Individual Assistance for your county. File insurance first; FEMA cannot duplicate insurance payments.",
+   "verified_on": "2026-12-15"
+  },
+  {
+   "applies_when": {
+    "housing": [
+     "owner",
+     "renter"
+    ]
+   },
+   "deadline": {
+    "anchor": "declaration_date",
+    "label": "Apply for physical-damage loan",
+    "offset_days": 60,
+    "rule": "Physical-damage filing deadlines are set per declaration, commonly about 60 days; confirm your declaration's date."
+   },
+   "documents": [
+    "Damage description and photos",
+    "Insurance information",
+    "Household income and expenses",
+    "Identification"
+   ],
+   "id": "sba-disaster-loan",
+   "name": "SBA disaster loan (homeowners & renters)",
+   "next_step": "Check current declarations and apply online; note both the physical-damage and economic-injury dates.",
+   "provider": "U.S. Small Business Administration",
+   "source_url": "https://www.sba.gov/disaster/",
+   "summary": "Low-interest loans, not grants: homeowners may apply for up to $500,000 to repair a primary residence; renters and homeowners up to $100,000 for personal property. You do not need to wait for an insurance settlement to apply.",
+   "verified_on": "2026-12-15"
+  },
+  {
+   "applies_when": {
+    "housing": [
+     "owner",
+     "renter"
+    ]
+   },
+   "deadline": {
+    "anchor": "flood_date",
+    "label": "Photograph everything",
+    "offset_days": 3,
+    "rule": "Do this before cleanup; health hazards can be thrown away after photos."
+   },
+   "documents": [
+    "Wide and close-up photos",
+    "Serial numbers of appliances/electronics",
+    "Samples of carpet, drywall, insulation"
+   ],
+   "id": "document-damage",
+   "name": "Document damage before cleanup",
+   "next_step": "Walk room by room with your phone camera before moving anything.",
+   "provider": "NFIP guidance",
+   "source_url": "https://www.floodsmart.gov/recover/document-damage",
+   "summary": "Photograph water levels, structural damage, and serial numbers before cleaning, fixing, or throwing things out. Keep samples of damaged materials and every receipt.",
+   "verified_on": "2026-12-15"
+  },
+  {
+   "applies_when": {
+    "housing": [
+     "owner",
+     "renter"
+    ]
+   },
+   "deadline": {
+    "anchor": "flood_date",
+    "label": "Report damage to the state",
+    "offset_days": 14,
+    "rule": "Report soon after it is safe; early reports shape the damage assessment."
+   },
+   "documents": [
+    "Address and county",
+    "Photos of damage",
+    "Description of losses"
+   ],
+   "id": "tdem-istat",
+   "name": "Report damage to Texas (iSTAT)",
+   "next_step": "When it is safe, open damage.tdem.texas.gov, pick the current flood event, and submit the survey with photos.",
+   "provider": "Texas Division of Emergency Management",
+   "source_url": "https://www.tdem.texas.gov/recovery/resources-for-texas-citizens",
+   "summary": "Voluntary self-report of home or business damage. It helps officials understand damage, judge whether federal assistance thresholds are met, and spot immediate needs. It is not an application for money, not a substitute for telling your insurer, and does not guarantee relief. Available in English and Spanish.",
+   "verified_on": "2026-12-15"
+  },
+  {
+   "applies_when": {
+    "housing": [
+     "owner",
+     "renter"
+    ]
+   },
+   "deadline": {
+    "anchor": "flood_date",
+    "label": "Call this week",
+    "offset_days": 7,
+    "rule": "Local resources are first-come; call early."
+   },
+   "documents": [
+    "Your county and ZIP code",
+    "What you need most"
+   ],
+   "id": "tx-211",
+   "name": "2-1-1 Texas local help",
+   "next_step": "Dial 2-1-1 and ask for flood recovery resources in your county.",
+   "provider": "2-1-1 Texas",
+   "source_url": "https://www.tdem.texas.gov/recovery/resources-for-texas-citizens",
+   "summary": "Free, anonymous 24/7 helpline for local food, shelter, housing, health, and recovery resources anywhere in Texas. Dial 2-1-1 or 877-541-7905.",
+   "verified_on": "2026-12-15"
+  },
+  {
+   "applies_when": {
+    "housing": [
+     "owner"
+    ]
+   },
+   "deadline": {
+    "anchor": "declaration_date",
+    "label": "Check program window",
+    "offset_days": 180,
+    "rule": "First come, first served while funds last; confirm the window on the official page."
+   },
+   "documents": [
+    "Proof of ownership and primary residence",
+    "Damage documentation and photos",
+    "Household income information",
+    "Identification"
+   ],
+   "id": "tx-glo-homeowner",
+   "name": "Texas GLO homeowner repair (2024 disasters)",
+   "next_step": "Check the eligible-county list on the official page, then apply or call 1-844-893-8937.",
+   "provider": "Texas General Land Office",
+   "source_url": "https://www.glo.texas.gov/disaster-recovery/2024HAP",
+   "summary": "Repair, reconstruction, or reimbursement for owner-occupied primary homes damaged by the 2024 disasters, only in 27 HUD-designated counties (Houston and Harris County are handled separately and are not eligible here). First come, first served; check your county and storm before counting on it.",
+   "verified_on": "2026-12-15"
+  }
+ ],
+ "verified_on": "2026-12-15",
+ "version": "0.1.0"
+}

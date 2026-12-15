@@ -8,7 +8,7 @@ const store = {
 };
 
 const _c=store.get('case',{}),_s=store.get('steps',[]);
-const state = { case: (_c&&typeof _c==='object'&&!Array.isArray(_c))?_c:{}, steps: Array.isArray(_s)?_s.filter(x=>x&&x.id&&x.title):[], pack: null, packId: ['us-federal','us-florida'].includes(store.get('packId'))?store.get('packId'):'us-federal' };
+const state = { case: (_c&&typeof _c==='object'&&!Array.isArray(_c))?_c:{}, steps: Array.isArray(_s)?_s.filter(x=>x&&x.id&&x.title):[], pack: null, packId: ['us-federal','us-florida','us-texas'].includes(store.get('packId'))?store.get('packId'):'us-federal' };
 const trace = [];
 
 const CHIPS = {

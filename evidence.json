@@ -15,6 +15,13 @@
    "programs": 7,
    "verified_on": "2026-12-15",
    "all_sourced": true
+  },
+  {
+   "pack_id": "us-texas",
+   "jurisdiction": "Texas (federal + state programs)",
+   "programs": 7,
+   "verified_on": "2026-12-15",
+   "all_sourced": true
   }
  ],
  "cases": [
@@ -22,7 +29,7 @@
    "case": "Owner with NFIP, Brevard example",
    "pack": "us-florida",
    "answers_needed": 7,
-   "plan_ms": 11.4,
+   "plan_ms": 11.8,
    "programs_matched": 7,
    "confirmed": 7,
    "possible": 0,
@@ -43,6 +50,20 @@
    "steps": 15,
    "steps_with_source": 15,
    "steps_with_deadline": 15,
+   "first_step": "Walk room by room with your phone camera before moving anything.",
+   "first_due": "2026-11-19"
+  },
+  {
+   "case": "Texas owner, no insurance",
+   "pack": "us-texas",
+   "answers_needed": 6,
+   "plan_ms": 0.2,
+   "programs_matched": 7,
+   "confirmed": 6,
+   "possible": 0,
+   "steps": 18,
+   "steps_with_source": 18,
+   "steps_with_deadline": 18,
    "first_step": "Walk room by room with your phone camera before moving anything.",
    "first_due": "2026-11-19"
   },

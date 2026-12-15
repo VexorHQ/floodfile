@@ -66,11 +66,11 @@ class SiteActions {
   static getPublicPackAction() {
     return {
       name: "get_public_pack",
-      description: "Read the public curated aid packs (us-federal or us-florida): programs, deadline rules, documents, source URLs, verification dates. Public information only, no household case data. This is the only action shared with other agent sites through the bridge.",
+      description: "Read the public curated aid packs (us-federal, us-florida, or us-texas): programs, deadline rules, documents, source URLs, verification dates. Public information only, no household case data. This is the only action shared with other agent sites through the bridge.",
       effect: "read",
-      inputSchema: { type: "object", properties: { pack_id: { type: "string", enum: ["us-federal", "us-florida"] } }, additionalProperties: false },
+      inputSchema: { type: "object", properties: { pack_id: { type: "string", enum: ["us-federal", "us-florida", "us-texas"] } }, additionalProperties: false },
       execute: async (input = {}) => {
-        const id = input.pack_id === "us-florida" ? "us-florida" : "us-federal";
+        const id = ["us-florida","us-texas"].includes(input.pack_id) ? input.pack_id : "us-federal";
         const pack = await fetch(`packs/${id}.json`).then(r => r.json());
         return { pack_id: pack.pack_id, jurisdiction: pack.jurisdiction, verified_on: pack.verified_on, programs: pack.programs };
       },

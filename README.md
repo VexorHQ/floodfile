@@ -13,7 +13,8 @@ Aid & Deadlines, Checklist — coordinate over a curated jurisdiction pack,
 with a visible handoff trace. The no-key plan on the page is complete;
 the chat assistant uses the visitor's own LLM key (BYOK, client-side
 only) and can call read-only `website_*` tools. Case data stays in
-the visitor's browser; the bridge shares only `get_public_pack`
+the visitor's browser; the Texas pack (`packs/us-texas.json`, 7 programs: federal + TDEM iSTAT + 2-1-1 Texas + GLO homeowner) added 15 Dec 2026;
+bridge shares only `get_public_pack`
 (public aid data, never a household case) with other agent sites.
 
 Run locally with the skill's server (it sends the CORS header other agent
@@ -26,6 +27,7 @@ Add your region's programs: see CONTRIBUTING.md.
 
 Round 2 (15 Dec 2026): Florida pack (`packs/us-florida.json`, 7 programs:
 federal + Rebuild Florida + Florida 211 + Brevard County Storm Center) with a jurisdiction selector;
+Texas pack (`packs/us-texas.json`, 7 programs: federal + TDEM iSTAT + 2-1-1 Texas + GLO homeowner) added 15 Dec 2026;
 bridge shares only `get_public_pack` (public aid data, never household
 case) with other agent sites; stronger primary CTA hierarchy; fresh
 mobile/desktop screenshots.

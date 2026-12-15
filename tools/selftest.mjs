@@ -1,13 +1,14 @@
-// Usability self-test (automated, NOT real users): runs three synthetic
+// Usability self-test (automated, NOT real users): runs four synthetic
 // household cases through the exact logic the page uses and measures
 // time-to-plan, sourced-step coverage, and deadline coverage.
 // Run: node tools/selftest.mjs  -> writes evidence.json + prints a table.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { matchPrograms, buildSteps } from '../recovery.js';
 
-const packs = ['us-federal', 'us-florida'].map(id =>
+const packs = ['us-federal', 'us-florida', 'us-texas'].map(id =>
   JSON.parse(readFileSync(new URL(`../packs/${id}.json`, import.meta.url))));
 const florida = packs[1];
+const texas = packs[2];
 
 const cases = [
   { name: 'Owner with NFIP, Brevard example', pack: florida, answers: 7,
@@ -15,6 +16,9 @@ const cases = [
       insurance: 'nfip', flood_date: '2026-11-16', declaration_date: '2026-11-27', documents: ['Photos of damage'] } },
   { name: 'Renter, no insurance', pack: florida, answers: 6,
     case: { location: 'Palm Bay, Florida', urgent: 'A place to sleep', housing: 'renter',
+      insurance: 'none', flood_date: '2026-11-16', declaration_date: '2026-11-27', documents: [] } },
+  { name: 'Texas owner, no insurance', pack: texas, answers: 6,
+    case: { location: 'Galveston County, Texas', urgent: 'Money for repairs', housing: 'owner',
       insurance: 'none', flood_date: '2026-11-16', declaration_date: '2026-11-27', documents: [] } },
   { name: 'Unsure, no declaration date yet', pack: packs[0], answers: 4,
     case: { location: 'Cocoa, Florida', urgent: 'Money for repairs', housing: 'owner',

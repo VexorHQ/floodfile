@@ -207,3 +207,6 @@ body{font-variant-numeric:tabular-nums}
 .prog{height:8px;border-radius:99px;background:rgba(11,59,84,.12);overflow:hidden;margin:14px 0 6px}
 .prog span{display:block;height:100%;background:#0e9f7a;border-radius:99px;transition:width 240ms var(--ease-out)}
 @media(prefers-reduced-motion:reduce){.prog span{transition:none}}
+
+.dash{grid-template-columns:repeat(3,1fr)}@media(max-width:640px){.dash{grid-template-columns:1fr 1fr}}
+#modules select{width:100%;margin-top:7px;padding:13px 14px;border:1.5px solid rgba(0,119,182,.3);border-radius:12px;font:inherit;background:rgba(255,255,255,.85)}

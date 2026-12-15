@@ -1,0 +1,157 @@
+// FloodFile recovery modules — local-first, no uploads. Photos stay as
+// in-browser previews + file names; nothing leaves this device.
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem('floodfile:' + k)) ?? d; } catch { return d; } },
+  set(k, v) { localStorage.setItem('floodfile:' + k, JSON.stringify(v)); },
+};
+const money = n => '$' + Math.round(n).toLocaleString('en-US');
+
+// --- Damage inventory -------------------------------------------------
+let inventory = store.get('inventory', []);
+function renderInventory() {
+  const total = inventory.reduce((a, i) => a + (+i.value || 0), 0);
+  $('#invList').innerHTML = inventory.map((i, x) => `<li><div class="grow"><strong>${esc(i.item)}</strong>
+    <div class="meta">${esc(i.room)} · ${esc(i.condition)}${i.photo ? ' · photo: ' + esc(i.photo) : ' · no photo yet'}</div></div>
+    <strong>${money(i.value)}</strong><button data-inv-del="${x}" aria-label="Remove item">remove</button></li>`).join('')
+    || '<li class="hint">No items yet. Photograph everything before you throw it away.</li>';
+  $('#invTotal').textContent = inventory.length
+    ? `${inventory.length} items · estimated replacement value ${money(total)} · ${inventory.filter(i=>i.photo).length} with photos`
+    : '';
+  document.querySelectorAll('[data-inv-del]').forEach(b => b.onclick = () => { inventory.splice(+b.dataset.invDel, 1); store.set('inventory', inventory); renderInventory(); renderDashboard(); });
+}
+$('#invAdd')?.addEventListener('click', () => {
+  const item = $('#invItem').value.trim(); if (!item) return;
+  inventory.push({ item, room: $('#invRoom').value.trim() || 'Unspecified room',
+    condition: $('#invCond').value, value: +$('#invValue').value || 0,
+    photo: $('#invPhoto').files?.[0]?.name || '' });
+  store.set('inventory', inventory);
+  $('#invItem').value = ''; $('#invValue').value = ''; $('#invPhoto').value = '';
+  renderInventory(); renderDashboard();
+});
+
+// --- Document vault ----------------------------------------------------
+const DOCS = ['Government photo ID','Proof you live at the address (utility bill / lease)',
+  'Insurance policy declarations page','Photos or video of damage','Receipts for emergency spending',
+  'Bank details for direct deposit','Mortgage or landlord contact','Social Security cards for household'];
+let docs = store.get('docs', {});
+function renderDocs() {
+  $('#docList').innerHTML = DOCS.map((d, i) => `<li><label class="done-lab"><input type="checkbox" data-doc="${i}" ${docs[d]?'checked':''} style="width:auto"> ${esc(d)}</label>
+    ${docs[d] ? '<span class="tag confirmed">have it</span>' : '<span class="tag missing">missing</span>'}</li>`).join('');
+  const have = DOCS.filter(d => docs[d]).length;
+  $('#docSummary').textContent = `${have} of ${DOCS.length} documents ready.` +
+    (have < DOCS.length ? ` Missing: ${DOCS.filter(d=>!docs[d]).join('; ')}.` : ' Vault complete.');
+  document.querySelectorAll('[data-doc]').forEach(c => c.onchange = () => { docs[DOCS[+c.dataset.doc]] = c.checked; store.set('docs', docs); renderDocs(); renderDashboard(); });
+}
+
+// --- Eligibility simulator ---------------------------------------------
+function simulate() {
+  const own = $('#simHousing').value, ins = $('#simInsurance').value,
+        declared = $('#simDeclared').checked, income = +$('#simIncome').value;
+  const rows = [
+    ['NFIP flood claim', ins === 'nfip' ? 95 : ins === 'other' ? 35 : 5, 'Needs an NFIP policy in force at flood time.'],
+    ['FEMA Individual Assistance', declared ? (own === 'owner' ? 80 : 70) : 15, 'Needs a federal disaster declaration for your county.'],
+    ['SBA disaster loan', income > 0 ? 65 : 30, 'Loan, not a grant — repayment ability is assessed.'],
+    ['State / local recovery program', declared ? 55 : 25, 'Varies by jurisdiction pack; check verified sources.'],
+  ];
+  $('#simOut').innerHTML = rows.map(([n, p, why]) => `<li><div class="grow"><strong>${n}</strong>
+    <div class="meta">${why}</div><div class="prog"><span style="width:${p}%"></span></div></div><strong>${p}%</strong></li>`).join('')
+    + '<li class="hint">Simulation only — programs decide eligibility. Percentages are planning signals, not promises.</li>';
+}
+['simHousing','simInsurance','simDeclared','simIncome'].forEach(id => document.getElementById(id)?.addEventListener('change', simulate));
+
+// --- Repair estimator ----------------------------------------------------
+function estimate() {
+  const area = +$('#estArea').value || 0, level = +$('#estLevel').value, rate = +$('#estRate').value || 0;
+  const low = area * rate * level, high = low * 1.45;
+  $('#estOut').textContent = area ? `Rough repair range: ${money(low)} – ${money(high)} for ${area} sq ft. Get two written contractor quotes before signing anything; never pay the full amount up front.` : '';
+}
+['estArea','estLevel','estRate'].forEach(id => document.getElementById(id)?.addEventListener('input', estimate));
+
+// --- Volunteer board -----------------------------------------------------
+let board = store.get('board', []);
+function renderBoard() {
+  $('#boardList').innerHTML = board.map((b, x) => `<li><div class="grow"><strong>${esc(b.kind)}: ${esc(b.what)}</strong>
+    <div class="meta">${esc(b.where)} · ${esc(b.contact)} · ${esc(b.status)}</div></div>
+    <button data-board-done="${x}">${b.status === 'open' ? 'mark matched' : 'reopen'}</button></li>`).join('')
+    || '<li class="hint">No needs or offers yet. This board is stored only in this browser — share your plan link to coordinate.</li>';
+  document.querySelectorAll('[data-board-done]').forEach(btn => btn.onclick = () => {
+    const b = board[+btn.dataset.boardDone]; b.status = b.status === 'open' ? 'matched' : 'open';
+    store.set('board', board); renderBoard(); renderDashboard();
+  });
+}
+$('#boardAdd')?.addEventListener('click', () => {
+  const what = $('#boardWhat').value.trim(); if (!what) return;
+  board.push({ kind: $('#boardKind').value, what, where: $('#boardWhere').value.trim(),
+    contact: $('#boardContact').value.trim(), status: 'open' });
+  store.set('board', board); $('#boardWhat').value = ''; renderBoard(); renderDashboard();
+});
+
+// --- Multi-case profiles -------------------------------------------------
+let cases = store.get('cases', {});
+function renderCases() {
+  $('#caseList').innerHTML = Object.keys(cases).map(n => `<li><div class="grow"><strong>${esc(n)}</strong>
+    <div class="meta">saved ${esc(cases[n].saved)}</div></div>
+    <button data-case-load="${esc(n)}">load</button><button data-case-del="${esc(n)}">delete</button></li>`).join('')
+    || '<li class="hint">No saved household cases yet.</li>';
+  document.querySelectorAll('[data-case-load]').forEach(b => b.onclick = () => {
+    const c = cases[b.dataset.caseLoad]; if (!c) return;
+    for (const k of ['case','steps','inventory','docs','board']) if (c.data[k] !== undefined) store.set(k, c.data[k]);
+    location.reload();
+  });
+  document.querySelectorAll('[data-case-del]').forEach(b => b.onclick = () => { delete cases[b.dataset.caseDel]; store.set('cases', cases); renderCases(); });
+}
+$('#caseSave')?.addEventListener('click', () => {
+  const name = $('#caseName').value.trim(); if (!name) return;
+  cases[name] = { saved: new Date().toISOString().slice(0, 10),
+    data: Object.fromEntries(['case','steps','inventory','docs','board'].map(k => [k, store.get(k, k === 'case' ? {} : k === 'docs' ? {} : [])])) };
+  store.set('cases', cases); $('#caseName').value = ''; renderCases();
+});
+
+// --- Deadline calendar (.ics) ---------------------------------------------
+$('#icsBtn')?.addEventListener('click', () => {
+  const steps = store.get('steps', []).filter(s => s.due && !s.done);
+  const ev = steps.map(s => ['BEGIN:VEVENT', 'UID:' + s.id + '@floodfile',
+    'DTSTART;VALUE=DATE:' + s.due.replaceAll('-', ''),
+    'SUMMARY:FloodFile — ' + s.title.replace(/[\n,;]/g, ' '),
+    s.source_url ? 'DESCRIPTION:Official source ' + s.source_url : '', 'BEGIN:VALARM', 'TRIGGER:-P3D', 'ACTION:DISPLAY', 'END:VALARM', 'END:VEVENT'].join('\r\n'));
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//FloodFile//EN', ...ev, 'END:VCALENDAR'].join('\r\n');
+  download(ics, 'floodfile-deadlines.ics', 'text/calendar');
+  $('#icsNote').textContent = steps.length ? `${steps.length} deadlines exported with 3-day reminders.` : 'Build a plan first — no dated steps yet.';
+});
+function download(text, name, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+// --- Full packet export ----------------------------------------------------
+$('#packetBtn')?.addEventListener('click', () => {
+  const steps = store.get('steps', []);
+  const md = ['# FloodFile recovery packet', '',
+    '## Checklist', ...steps.map(s => `- [${s.done?'x':' '}] ${s.title}${s.due?' (by '+s.due+')':''}${s.note?'\n  Evidence: '+s.note:''}`),
+    '', '## Damage inventory', ...inventory.map(i => `- ${i.item} (${i.room}, ${i.condition}) — ${money(i.value)}${i.photo?' — photo '+i.photo:''}`),
+    `Total estimated: ${money(inventory.reduce((a,i)=>a+(+i.value||0),0))}`,
+    '', '## Documents', ...DOCS.map(d => `- [${docs[d]?'x':' '}] ${d}`),
+    '', 'Planning aid only — confirm deadlines on official sources.'].join('\n');
+  download(md, 'floodfile-packet.md', 'text/markdown');
+});
+
+// --- Dashboard -------------------------------------------------------------
+function renderDashboard() {
+  const steps = store.get('steps', []), done = steps.filter(s => s.done).length;
+  const upcoming = steps.filter(s => s.due && !s.done).sort((a,b)=>a.due<b.due?-1:1)[0];
+  const have = DOCS.filter(d => docs[d]).length;
+  const cards = [
+    [steps.length ? Math.round(done/steps.length*100) + '%' : '—', 'checklist complete'],
+    [money(inventory.reduce((a,i)=>a+(+i.value||0),0)), 'documented damage'],
+    [have + '/' + DOCS.length, 'documents ready'],
+    [upcoming ? upcoming.due : '—', upcoming ? 'next deadline: ' + upcoming.title : 'no dated steps yet'],
+    [board.filter(b=>b.status==='open').length, 'open volunteer needs/offers'],
+    [Object.keys(cases).length, 'saved household cases'],
+  ];
+  $('#dashOut').innerHTML = cards.map(([v,l]) => `<div><strong>${esc(v)}</strong><span>${esc(l)}</span></div>`).join('');
+}
+
+renderInventory(); renderDocs(); simulate(); estimate(); renderBoard(); renderCases(); renderDashboard();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

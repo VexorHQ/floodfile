@@ -188,3 +188,12 @@ h2{font-size:2rem}
 .hero{animation:rise .5s var(--ease-out) both}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(hover:none){.btn:hover,.chip:hover{transform:none}}
+
+/* atmospheric-glass (adapted light, no gradient per Junes) + gemini-frontend-design */
+.top{background:rgba(255,255,255,.55);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid rgba(255,255,255,.75);box-shadow:0 8px 32px rgba(11,59,84,.10),inset 0 1px 0 rgba(255,255,255,.8)}
+.btn{border-radius:14px}
+.btn.ghost,.pack-pick select{background:rgba(255,255,255,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8)}
+input,textarea{background:rgba(255,255,255,.65);backdrop-filter:blur(10px)}
+.next{background:rgba(255,255,255,.42);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.75);box-shadow:0 8px 32px rgba(11,59,84,.08)}
+body{font-variant-numeric:tabular-nums}
+.kicker,.sample-tag{text-transform:none;letter-spacing:.04em;font-size:.86rem}

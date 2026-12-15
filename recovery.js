@@ -77,5 +77,5 @@ export function buildSteps(caseData, programs) {
 export function exportPlan(steps) {
   return steps.map(s =>
     `- [${s.done ? 'x' : ' '}] ${s.title}${s.due ? ` (by ${s.due})` : ''}` +
-    `${s.source_url ? `\n  Source: ${s.source_url} (verified ${s.verified_on})` : ''}`).join('\n');
+    `${s.source_url ? `\n  Source: ${s.source_url} (verified ${s.verified_on})` : ''}${s.note ? `\n  Evidence note: ${s.note}` : ''}`).join('\n');
 }

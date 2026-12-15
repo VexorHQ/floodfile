@@ -197,3 +197,13 @@ input,textarea{background:rgba(255,255,255,.65);backdrop-filter:blur(10px)}
 .next{background:rgba(255,255,255,.42);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.75);box-shadow:0 8px 32px rgba(11,59,84,.08)}
 body{font-variant-numeric:tabular-nums}
 .kicker,.sample-tag{text-transform:none;letter-spacing:.04em;font-size:.86rem}
+
+/* Round: a11y + progress + evidence notes (emil/apple/modern-web/a11y skills) */
+.skip{position:absolute;left:-999px;top:0;background:#0b3b54;color:#fff;padding:12px 18px;z-index:50;border-radius:0 0 12px 0}
+.skip:focus{left:0}
+.chip,.btn,.checklist button{min-height:44px}
+.done-lab{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin:2px 0}
+.note{margin-top:6px;padding:10px 12px;font-size:.92rem;border:1px solid rgba(11,59,84,.18);background:rgba(255,255,255,.55)}
+.prog{height:8px;border-radius:99px;background:rgba(11,59,84,.12);overflow:hidden;margin:14px 0 6px}
+.prog span{display:block;height:100%;background:#0e9f7a;border-radius:99px;transition:width 240ms var(--ease-out)}
+@media(prefers-reduced-motion:reduce){.prog span{transition:none}}

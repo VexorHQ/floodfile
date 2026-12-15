@@ -87,7 +87,7 @@ async function buildPlan(announce = true) {
     recommends: 'you approve every step — edit or reject any of them' });
   // Keep the household's own edits/done marks across rebuilds.
   const prior = new Map(state.steps.map(s => [s.id, s]));
-  state.steps = fresh.map(s => ({ ...s, done: prior.get(s.id)?.done || false, selected: prior.get(s.id)?.selected ?? true }))
+  state.steps = fresh.map(s => ({ ...s, done: prior.get(s.id)?.done || false, selected: prior.get(s.id)?.selected ?? true, note: prior.get(s.id)?.note || '' }))
     .concat(state.steps.filter(s => s.id.startsWith('own-')));
   save();
   render({ ...c }, programs);
@@ -129,13 +129,17 @@ function renderSteps() {
         <span class="title"><strong>${esc(s.title)}</strong></span>
         <div class="meta">By ${fmtDate(s.due)} · ${esc(s.program || 'Your step')}${s.why ? ' · ' + esc(s.why) : ''}
         ${s.source_url ? ` · <a href="${esc(s.source_url)}" rel="noopener">source</a>` : ''}</div>
-        <label class="meta"><input type="checkbox" data-i="${i}" data-k="done" ${s.done ? 'checked' : ''} style="width:auto"> done</label>
+        <label class="meta done-lab"><input type="checkbox" data-i="${i}" data-k="done" ${s.done ? 'checked' : ''} style="width:auto"> done</label>
+        <input class="note" data-note="${i}" value="${esc(s.note||'')}" placeholder="Evidence note — photo, receipt, who you called…" aria-label="Evidence note for this step">
       </div>
       <button data-del="${i}" aria-label="Reject this step">reject</button>
     </li>`).join('') || '<li class="hint">No steps yet.</li>';
   $('#checklist').querySelectorAll('input[type=checkbox]').forEach(cb => cb.onchange = () => {
     state.steps[+cb.dataset.i][cb.dataset.k] = cb.checked; save(); renderSteps(); renderNext();
   });
+  $('#checklist').querySelectorAll('[data-note]').forEach(n => n.onchange = () => { state.steps[+n.dataset.note].note = n.value.trim(); save(); });
+  const doneN = state.steps.filter(x=>x.done).length;
+  const prog = $('#progress'); if (prog) prog.innerHTML = state.steps.length ? `<div class="prog" role="progressbar" aria-valuenow="${doneN}" aria-valuemax="${state.steps.length}" aria-label="Checklist progress"><span style="width:${Math.round(doneN/state.steps.length*100)}%"></span></div><p class="meta">${doneN} of ${state.steps.length} steps done — progress stays in this browser.</p>` : '';
   $('#checklist').querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
     state.steps.splice(+b.dataset.del, 1); save(); renderSteps(); renderNext();
   });

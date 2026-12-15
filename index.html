@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FloodFile — Find your next step after a flood</title>
+<meta property="og:title" content="FloodFile — Find your next step after a flood"><meta property="og:description" content="Every recovery action has a source, a deadline, and a next step."><meta property="og:type" content="website">
 <meta name="description" content="Your recovery desk: every recovery action has a source, a deadline, and a next step.">
 <link rel="icon" href="logo.svg?v=4" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,6 +12,7 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip" href="#intake">Skip to start my plan</a>
 <div class="aurora" aria-hidden="true"></div>
 <header class="top">
   <a class="brand" href="#top"><img src="logo.svg?v=4" alt="" width="32" height="32"><span>FloodFile</span><em>recovery desk</em></a>
@@ -101,6 +103,7 @@
     <div id="programs"></div>
     <h3>Checklist</h3>
     <p class="hint">Edit anything. Rejecting a step removes it; changing an answer above rebuilds the plan.</p>
+    <div id="progress"></div>
     <ol id="checklist" class="checklist"></ol>
     <div class="row">
       <input id="newStep" placeholder="Add your own step" aria-label="Add your own step">

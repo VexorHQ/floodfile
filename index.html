@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FloodFile — Find your next step after a flood</title>
-<meta property="og:title" content="FloodFile — Find your next step after a flood"><meta property="og:description" content="Every recovery action has a source, a deadline, and a next step."><meta property="og:type" content="website">
+<meta property="og:title" content="FloodFile — Find your next step after a flood"><meta property="og:description" content="Every recovery action has a source, a deadline, and a next step."><meta property="og:type" content="website"><meta property="og:url" content="https://vexorhq.github.io/floodfile/"><meta property="og:image" content="https://vexorhq.github.io/floodfile/screenshot-desktop.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://vexorhq.github.io/floodfile/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"FloodFile","url":"https://vexorhq.github.io/floodfile/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A local-first recovery desk after a flood: cited aid programs, deadlines, and an editable checklist."}</script>
 <meta name="description" content="Your recovery desk: every recovery action has a source, a deadline, and a next step.">
 <link rel="icon" href="logo.svg?v=7" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=18">
+<link rel="stylesheet" href="styles.css?v=19">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b3b54">
 </head>
@@ -18,7 +20,7 @@
 <div class="aurora" aria-hidden="true"></div>
 <header class="top">
   <a class="brand" href="#top"><img src="logo.svg?v=7" alt="" width="32" height="32"><span>FloodFile</span><em>recovery desk</em></a>
-  <nav><a href="#plan" id="navPlan">My plan</a><a href="#agents">Agents</a><a href="#evidence">Evidence</a><button class="bg-toggle" id="bgToggle" type="button" aria-pressed="false">Calm background</button><a class="nav-cta" href="#assistant">Ask the desk</a></nav>
+  <nav><a href="#plan" id="navPlan">My plan</a><a href="#agents">Agents</a><a href="#evidence">Evidence</a><button class="bg-toggle" id="bgToggle" type="button" aria-pressed="false">Calm bg</button><a class="nav-cta" href="#assistant">Ask the desk</a></nav>
 </header>
 <main id="top">
   <section class="hero">
@@ -54,6 +56,15 @@
       </div>
     </div>
     <p class="proof">A note on privacy, since it matters here: other agent sites can read the public aid pack, never your case. If you use the chat assistant, it sends your messages to the LLM provider you picked. The plan itself needs no key at all.</p>
+    <div class="first48 glass" aria-label="First 48 hours safety checks">
+      <h2>First 48 hours, before any paperwork</h2>
+      <ul>
+        <li><strong>Stay out of standing water</strong> — it can hide live wires, sewage, and holes.</li>
+        <li><strong>Photograph everything before you move it</strong> — rooms, waterline, serial numbers.</li>
+        <li><strong>Keep every receipt</strong> — lodging, food, cleanup supplies, even small ones.</li>
+        <li><strong>Write down who you called</strong> — name, date, and what they promised.</li>
+      </ul>
+    </div>
   </section>
   <section id="intake" class="panel" hidden>
     <h2>Tell the desk what happened</h2>

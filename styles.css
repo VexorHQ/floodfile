@@ -286,3 +286,7 @@ footer p{margin:0}
 #agent-app .ns-header{position:relative;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-right:0}
 #agent-app .ns-header button{position:static!important;flex:0 0 auto}
 #agent-app [data-ns-slot="header"]{margin-bottom:12px;overflow:visible}
+#agent-app .ns-inputbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#agent-app .ns-input{flex:1 1 160px;min-width:0}
+#agent-app #ns-send,#agent-app #ns-newchat{flex:0 0 auto;white-space:nowrap;position:static!important}
+@media(max-width:520px){#agent-app .ns-input{flex-basis:100%}#agent-app #ns-send{flex:1}#agent-app #ns-newchat{flex:1}}

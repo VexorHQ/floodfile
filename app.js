@@ -124,11 +124,11 @@ function renderNext(){
 function renderSteps() {
   $('#checklist').innerHTML = state.steps.map((s, i) => `
     <li class="${s.done ? 'done' : ''}">
-      <input type="checkbox" data-i="${i}" data-k="selected" ${s.selected ? 'checked' : ''} aria-label="Select for sharing">
       <div class="grow">
         <span class="title"><strong>${esc(s.title)}</strong></span>
         <div class="meta">By ${fmtDate(s.due)} · ${esc(s.program || 'Your step')}${s.why ? ' · ' + esc(s.why) : ''}
         ${s.source_url ? ` · <a href="${esc(s.source_url)}" rel="noopener">source</a>` : ''}</div>
+        <label class="share-lab"><input type="checkbox" data-i="${i}" data-k="selected" ${s.selected ? 'checked' : ''} style="width:auto"> include in share</label>
         <label class="meta done-lab"><input type="checkbox" data-i="${i}" data-k="done" ${s.done ? 'checked' : ''} style="width:auto"> done</label>
         <input class="note" data-note="${i}" value="${esc(s.note||'')}" placeholder="Evidence note — photo, receipt, who you called…" aria-label="Evidence note for this step">
       </div>

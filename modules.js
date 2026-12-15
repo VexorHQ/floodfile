@@ -155,3 +155,41 @@ function renderDashboard() {
 
 renderInventory(); renderDocs(); simulate(); estimate(); renderBoard(); renderCases(); renderDashboard();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// --- Next 3 actions + case check (JarvisAI round) -----------------------
+function nextActions() {
+  const steps = store.get('steps', []).filter(s => !s.done)
+    .sort((a,b) => (a.due||'9999') < (b.due||'9999') ? -1 : 1)
+    .map(s => [s.title, s.due ? 'due ' + s.due : 'no date yet', s.source_url || '']);
+  const missingDocs = DOCS.filter(d => !docs[d]).map(d => ['Get: ' + d, 'document vault', '']);
+  const noPhoto = inventory.filter(i => !i.photo).map(i => ['Photograph: ' + i.item, 'evidence before disposal', '']);
+  return [...steps, ...missingDocs, ...noPhoto].slice(0, 3);
+}
+function renderNext3() {
+  const n = nextActions();
+  $('#next3').innerHTML = n.length ? n.map(([t, why, url], i) =>
+    `<li><div class="grow"><strong>${i+1}. ${esc(t)}</strong><div class="meta">${esc(why)}${url ? ' · <a href="'+esc(url)+'" rel="noopener">official source</a>' : ''}</div></div></li>`).join('')
+    : '<li class="hint">Build a plan or add inventory — your next actions will rank here by deadline.</li>';
+  $('#savedNote').textContent = 'Saved on this device · works offline after first load · nothing uploaded.';
+  const miss = DOCS.filter(d => !docs[d]);
+  $('#packetMissing').textContent = miss.length
+    ? 'Before export, still missing: ' + miss.join('; ') + '.'
+    : 'Evidence index complete: all vault documents marked ready.';
+}
+$('#caseCheckBtn')?.addEventListener('click', () => {
+  const t0 = performance.now();
+  const steps = store.get('steps', []), soon = steps.filter(s => s.due && !s.done)
+    .sort((a,b)=>a.due<b.due?-1:1).slice(0,3);
+  const findings = [
+    ...DOCS.filter(d=>!docs[d]).map(d => ['Missing document', d]),
+    ...inventory.filter(i=>!i.photo).map(i => ['Missing photo evidence', i.item + ' (' + i.room + ')']),
+    ...soon.map(s => ['Upcoming deadline ' + s.due, s.title + (s.source_url ? ' — source: ' + s.source_url : '')]),
+  ];
+  $('#caseCheckOut').innerHTML = (findings.length ? findings.map(([k,v]) =>
+    `<li><div class="grow"><strong>${esc(k)}</strong><div class="meta">${esc(v)}</div></div></li>`).join('')
+    : '<li class="hint">No gaps found in documents, photos, or dated steps.</li>')
+    + `<li class="hint">Checked locally in ${Math.max(1,Math.round(performance.now()-t0))} ms. Proposed changes need your approval — nothing was changed.</li>`;
+});
+const _rd = renderDashboard;
+renderDashboard = function(){ _rd(); renderNext3(); };
+renderNext3();

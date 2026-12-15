@@ -210,3 +210,19 @@ body{font-variant-numeric:tabular-nums}
 
 .dash{grid-template-columns:repeat(3,1fr)}@media(max-width:640px){.dash{grid-template-columns:1fr 1fr}}
 #modules select{width:100%;margin-top:7px;padding:13px 14px;border:1.5px solid rgba(0,119,182,.3);border-radius:12px;font:inherit;background:rgba(255,255,255,.85)}
+
+/* elegant solid background, no aurora blobs/waves (Junes) */
+.aurora{display:none!important}
+body{background:#f4f8fa}
+
+#bg3d{opacity:.62}
+.hero-copy,.hero-side{position:relative;z-index:1}
+
+/* unified restrained palette (Junes: numbers colorful) */
+.steps b{background:#0f2b3a!important;color:#fff!important;font-variant-numeric:tabular-nums}
+.stats strong,.dash strong{color:#0f2b3a!important;font-variant-numeric:tabular-nums}
+.sample-tag,.kicker{color:#42606f!important}
+.dot{background:#0e7490!important;box-shadow:none!important}
+.trust li::before{color:#0e7490!important}
+.proof{color:#42606f!important}
+.tag{font-variant-numeric:tabular-nums}

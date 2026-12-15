@@ -290,3 +290,7 @@ footer p{margin:0}
 #agent-app .ns-input{flex:1 1 160px;min-width:0}
 #agent-app #ns-send,#agent-app #ns-newchat{flex:0 0 auto;white-space:nowrap;position:static!important}
 @media(max-width:520px){#agent-app .ns-input{flex-basis:100%}#agent-app #ns-send{flex:1}#agent-app #ns-newchat{flex:1}}
+#agent-app.ns-composed-app [data-ns-slot="chat"]{height:auto!important;min-height:440px}
+#agent-app .ns-chat{display:flex;flex-direction:column;height:auto!important}
+#agent-app .ns-msgs{flex:1 1 auto;min-height:260px;overflow:auto}
+#agent-app .ns-inputbar{flex:0 0 auto;position:static!important}
